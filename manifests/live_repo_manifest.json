@@ -1,0 +1,72 @@
+{
+  "repository_url": "https://github.com/pydantic/pydantic-settings",
+  "stars_count": 1512,
+  "test_framework": "pytest",
+  "instances": [
+    {
+      "instance_id": "pydantic__pydantic-settings-1128",
+      "repo": "pydantic/pydantic-settings",
+      "pr_number": 1128,
+      "pr_url": "https://github.com/pydantic/pydantic-settings/pull/1128",
+      "merge_date": "2026-12-11T14:45:54Z",
+      "base_commit": "ebead6369809ee499a2d948e17378935074142cb",
+      "problem_statement": "Fix CLI serialization of None-valued enums\n\n## Summary\n\nFixes #1127. A valid `Enum` member with value `None` currently serializes as `\"None\"`, which the default CLI parser rejects. Normalize the enum before applying the existing configured null-token rule:\n\n```diff\n _serialize_value(value)\n-  handle None\n   unwrap Enum.value\n+  handle None\n   format containers or scalar\n```\n\nAdds named and positional round-trip regressions for the default token, `cli_avoid_json`, custom tokens, and `env_parse_none_str` precedence. No dependency or lockfile changes.\n\n## Evidence\n\n- **Before:** the five new regression cases on unchanged main: **4 failed, 1 passed**. Public API reproduction emitted `['--mode', 'None']` and failed to parse; manual `null` parsed as the enum member.\n  **After:** **5 passed**; configured tokens round-trip.\n- Locked Python 3.13.17/macOS: `make lint mypy test` passed (**1,398 passed, 5 skipped**; baseline **1,393 passed, 5 skipped**). Ruff/format and mypy passed.\n- Separate environment from the same `uv.lock`, with PyYAML removed and `UV_NO_SYNC=1`: `make test` passed (**1,359 passed, 29 skipped**). Combined local coverage: **99.24% overall**, **100.00% library**; both repository coverage thresholds passed. This combines the two local dependency configurations, not the OS/Python CI matrix.\n- All configured pre-commit hooks passed, including the normal commit hook. An initial Go bootstrap download ended with TLS EOF; a retry succeeded. An initial local coverage run missed the YAML ImportError lines; the no-PyYAML run above covers them.\n- Independent AI review and primary-agent rerun of 26 public-API boundaries: all passed, including nested/BaseModel cases; the 20 already-successful baseline controls have identical outputs and readback. Socket connections blocked: 0 attempts.\n\n**Applicable CI acceptance passed:** [CI41582533965](https://github.com/pydantic/pydantic-settings/actions/runs/41582533965) completed successfully for unchanged head `7ecfbdee542ef42ec3bb510a208688de62f6ad4b`. The primary agent independently read the actual logs from all 15 OS/Python legs (Linux/macOS/Windows \u00d7 Python 3.11\u20133.15), each running both with and without PyYAML: 30 real test runs, all successful. Upstream combined coverage is **99.24% overall / 100.00% library**, both required thresholds passed; lint and aggregate `check` passed. The optional release job was skipped; no release or deployment occurred.\n\nReady for review. Skips are not passes; live cloud/provider behavior was not tested.\n\n## Merge Danger\n\n**Door:** two-way; a small formatter change can be reverted without migration.\n\n**Blast Radius:** CLI. Only the order of enum unwrapping and the existing null-token check changes. Null-like string ambiguity and optional-union parsing are outside this fix.\n\nImplemented and reviewed with OpenAI Codex. No human review is claimed.",
+      "test_files": [
+        "tests/test_source_cli.py"
+      ],
+      "modified_files": [
+        "pydantic_settings/sources/providers/cli.py"
+      ],
+      "patch_url": "https://github.com/pydantic/pydantic-settings/pull/1128.diff"
+    },
+    {
+      "instance_id": "pydantic__pydantic-settings-1109",
+      "repo": "pydantic/pydantic-settings",
+      "pr_number": 1109,
+      "pr_url": "https://github.com/pydantic/pydantic-settings/pull/1109",
+      "merge_date": "2026-10-28T09:55:47Z",
+      "base_commit": "7e2dacb6db07b41abb0c80d0608e46e197265554",
+      "problem_statement": "Fix JSON decoding of nested dictionary environment values\n\nFor `dict[str, list[dict[str, str]]]`, an environment value such as `APP_VALUES__X='[{\"k\":\"v\"}]'` reaches validation as a string. `next_field()` descends into the dictionary's type arguments before recognizing the dictionary itself, losing the value's container type. Handle the outer dictionary first so the value is decoded at the correct nesting level. Fixes #1107.\n\nThree new cases fail on the base and one control passes. With the change, the settings module passes 515 tests with 7 skips on Windows/Python 3.12.3; settings and nested-secret tests pass 577 with 1 skip on Linux/Python 3.14.4. Repository-wide Ruff lint/format and mypy (22 library files) pass using the lockfile tools. The broader Windows unit run excluding documentation examples has 1,276 passes, 11 skips and 6 failures while creating symlinks (WinError 1314); these cases pass in the Linux selection. Documentation examples and the full OS/interpreter matrix were not run.",
+      "test_files": [
+        "tests/test_settings.py"
+      ],
+      "modified_files": [
+        "pydantic_settings/sources/providers/env.py"
+      ],
+      "patch_url": "https://github.com/pydantic/pydantic-settings/pull/1109.diff"
+    },
+    {
+      "instance_id": "pydantic__pydantic-settings-1096",
+      "repo": "pydantic/pydantic-settings",
+      "pr_number": 1096,
+      "pr_url": "https://github.com/pydantic/pydantic-settings/pull/1096",
+      "merge_date": "2026-10-22T15:00:40Z",
+      "base_commit": "2d1f924292480014d9e858c039dade4769091270",
+      "problem_statement": "Fix CliApp reconstruction of AliasPath inputs\n\nCliApp.run() validates BaseModel and Pydantic dataclass commands through an intermediate settings model, then reconstructs their constructor input. A supplied AliasPath could be reduced to the field name and fail final validation.\n\nThis change reconstructs supplied paths, preserves explicit container fields, respects AliasChoices priority, and leaves unsupplied path defaults to the original constructor. Integer path segments use sparse mappings to avoid fabricating values that shadow fallback aliases. The original model constructor and its validators still run normally.\n\nRegression coverage includes nested and shared paths, positive/negative indexes, dataclasses, alias/name settings, explicit containers, fallback priority, default factories, input preservation, and final validation errors.\n\nValidation:\n- Full suite: 1,296 passed, 5 skipped.\n- CLI suite: 456 passed, 3 skipped.\n- Python 3.11 / Pydantic 2.7.0 compatibility selection: 41 passed, 1 skipped.\n- Ruff check/format, mypy, and git diff --check passed.\n\nScope: synthesized integer paths are mappings; a custom before-model validator that requires a newly synthesized list can reject them normally. Existing explicit list containers retain their shape. The separate overlapping CLI-option issue with populate_by_name is unchanged.\n\nImplemented with OpenAI Codex, with automated review and local validation.\n\n### Review follow-up: preserve distinct AliasChoices fallback values\n\nA regression test reproduced the reported collision: when two fields shared an absent primary AliasPath but used different fallback paths, CliApp reconstruction changed `(7, 9)` into `(9, 9)`.\n\nThe follow-up retains the source values used by the temporary settings model and reconstructs the first validation path actually present when an AliasPath is needed. This prevents an absent shared primary path from overwriting independently validated fallback values. Existing string-alias/name behavior, unsupplied defaults, original-model validation, and filtering of unused fallback roots remain covered.\n\nSeven additional cases cover list, dictionary, and nested negative-index fallbacks; primary-path and present-null precedence; Pydantic dataclasses; and paths supplied by before-model validators. The three distinct-fallback regression cases fail on the previous PR head and pass with this change.\n\nValidation for this follow-up (Linux, Python 3.12.14):\n- All test files: 1,303 passed, 5 skipped, executed as 1,222 functional tests plus 81 documentation examples in separate runs.\n- Pydantic 2.7.0 CliApp alias compatibility selection: 47 passed, 1 skipped.\n- `pydantic_settings/main.py`: 100% statement and branch coverage (377 statements, 98 branches).\n- Ruff check and format, mypy (22 source files), and `git diff --check` passed.\n- Independent source/test review found no blocking issues.",
+      "test_files": [
+        "tests/test_source_cli.py"
+      ],
+      "modified_files": [
+        "pydantic_settings/main.py"
+      ],
+      "patch_url": "https://github.com/pydantic/pydantic-settings/pull/1096.diff"
+    },
+    {
+      "instance_id": "pydantic__pydantic-settings-1093",
+      "repo": "pydantic/pydantic-settings",
+      "pr_number": 1093,
+      "pr_url": "https://github.com/pydantic/pydantic-settings/pull/1093",
+      "merge_date": "2026-10-22T12:16:38Z",
+      "base_commit": "e9588aefb8a2fafa7fe7868a5aa54f24458b7497",
+      "problem_statement": "Fix explicit nested secrets directory precedence\n\nRefs #1091. Draft pending the explicit precedence decision described below.\n\n## Problem\n\nAn explicit `secrets_dir` on `NestedSecretsSettingsSource` is ignored when the wrapped `SecretsSettingsSource` inherited a directory from model configuration. Passing the settings class directly with the same explicit directory works, so the two supported constructor forms disagree. An explicit empty directory list is masked as well.\n\n## Proposed precedence\n\nUse the explicit nested-source argument, then the wrapped source's resolved directory, then model configuration. This is a one-line reorder of the existing `first_not_none` inputs. The documentation states the resulting behavior, and integration tests exercise the actual `settings_customise_sources` hook with temporary directories.\n\n**Compatibility decision:** when both `Settings(_secrets_dir=C)` and `NestedSecretsSettingsSource(file_secret_settings, secrets_dir=B)` supply explicit directories, this proposal changes the winner from C to B. It gives the wrapper's explicit constructor argument consistent precedence. Runtime C is still inherited when the wrapper does not specify B. Please confirm that precedence before merging; preserving C in the two-explicit-input case would require tracking where the wrapped source's resolved directory came from.\n\nThe test matrix covers Path and string inputs, ordered directory lists, an explicit empty list, both constructor forms, config-only inheritance, runtime-only inheritance, and the dual-explicit case.\n\n## Validation\n\n- Before: **6 failed, 6 passed** in the new matrix. Five failures demonstrate explicit constructor values masked by configuration; the sixth records the proposed change to dual-explicit precedence.\n- Python 3.12 / Pydantic 2.14.1: all non-documentation tests **1,187 passed, 5 skipped**.\n- Pydantic 2.7.0: all **12 new integration cases passed**.\n- Ruff check, Ruff format check, mypy, and `git diff --check` passed.\n\nAll directory tests use temporary fixture data. AI assistance was used to investigate, implement, and test this change.",
+      "test_files": [
+        "tests/test_source_nested_secrets.py"
+      ],
+      "modified_files": [
+        "docs/index.md",
+        "pydantic_settings/sources/providers/nested_secrets.py"
+      ],
+      "patch_url": "https://github.com/pydantic/pydantic-settings/pull/1093.diff"
+    }
+  ]
+}
