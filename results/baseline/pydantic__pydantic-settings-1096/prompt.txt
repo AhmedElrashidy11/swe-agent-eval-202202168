@@ -1,0 +1,36 @@
+You are an autonomous software engineering agent. Resolve the following issue in the repository located at /workspace/pydantic__pydantic-settings-1096.
+Explore the codebase, reproduce the issue, implement the fix, and verify with existing tests. Do not modify test files unless required.
+
+Issue Description:
+Fix CliApp reconstruction of AliasPath inputs
+
+CliApp.run() validates BaseModel and Pydantic dataclass commands through an intermediate settings model, then reconstructs their constructor input. A supplied AliasPath could be reduced to the field name and fail final validation.
+
+This change reconstructs supplied paths, preserves explicit container fields, respects AliasChoices priority, and leaves unsupplied path defaults to the original constructor. Integer path segments use sparse mappings to avoid fabricating values that shadow fallback aliases. The original model constructor and its validators still run normally.
+
+Regression coverage includes nested and shared paths, positive/negative indexes, dataclasses, alias/name settings, explicit containers, fallback priority, default factories, input preservation, and final validation errors.
+
+Validation:
+- Full suite: 1,296 passed, 5 skipped.
+- CLI suite: 456 passed, 3 skipped.
+- Python 3.11 / Pydantic 2.7.0 compatibility selection: 41 passed, 1 skipped.
+- Ruff check/format, mypy, and git diff --check passed.
+
+Scope: synthesized integer paths are mappings; a custom before-model validator that requires a newly synthesized list can reject them normally. Existing explicit list containers retain their shape. The separate overlapping CLI-option issue with populate_by_name is unchanged.
+
+Implemented with OpenAI Codex, with automated review and local validation.
+
+### Review follow-up: preserve distinct AliasChoices fallback values
+
+A regression test reproduced the reported collision: when two fields shared an absent primary AliasPath but used different fallback paths, CliApp reconstruction changed `(7, 9)` into `(9, 9)`.
+
+The follow-up retains the source values used by the temporary settings model and reconstructs the first validation path actually present when an AliasPath is needed. This prevents an absent shared primary path from overwriting independently validated fallback values. Existing string-alias/name behavior, unsupplied defaults, original-model validation, and filtering of unused fallback roots remain covered.
+
+Seven additional cases cover list, dictionary, and nested negative-index fallbacks; primary-path and present-null precedence; Pydantic dataclasses; and paths supplied by before-model validators. The three distinct-fallback regression cases fail on the previous PR head and pass with this change.
+
+Validation for this follow-up (Linux, Python 3.12.14):
+- All test files: 1,303 passed, 5 skipped, executed as 1,222 functional tests plus 81 documentation examples in separate runs.
+- Pydantic 2.7.0 CliApp alias compatibility selection: 47 passed, 1 skipped.
+- `pydantic_settings/main.py`: 100% statement and branch coverage (377 statements, 98 branches).
+- Ruff check and format, mypy (22 source files), and `git diff --check` passed.
+- Independent source/test review found no blocking issues.

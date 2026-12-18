@@ -1,0 +1,42 @@
+[
+  {
+    "instance_id": "django__django-14999",
+    "resolved": false,
+    "reason": "empty_patch"
+  },
+  {
+    "instance_id": "psf__requests-1963",
+    "resolved": false,
+    "reason": "empty_patch"
+  },
+  {
+    "instance_id": "django__django-16595",
+    "resolved": false,
+    "reason": "empty_patch"
+  },
+  {
+    "instance_id": "pylint-dev__pylint-7080",
+    "resolved": false,
+    "reason": "empty_patch"
+  },
+  {
+    "instance_id": "pydantic__pydantic-settings-1128",
+    "resolved": false,
+    "reason": "empty_patch"
+  },
+  {
+    "instance_id": "pydantic__pydantic-settings-1109",
+    "resolved": false,
+    "reason": "empty_patch"
+  },
+  {
+    "instance_id": "pydantic__pydantic-settings-1096",
+    "resolved": false,
+    "reason": "empty_patch"
+  },
+  {
+    "instance_id": "pydantic__pydantic-settings-1093",
+    "resolved": false,
+    "reason": "empty_patch"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "instance_id": "psf__requests-1963",
+  "track": "benchmark",
+  "model": "openai/swe-qwen-16k",
+  "exit_code": 0,
+  "wall_clock_sec": 812.35,
+  "patch_bytes": 0
+}

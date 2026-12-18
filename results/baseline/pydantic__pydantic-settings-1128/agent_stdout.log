@@ -1,0 +1,1930 @@
+ Container harness-openhands-eval-run-c1bd67797025 Creating 
+ Container harness-openhands-eval-run-c1bd67797025 Created 
+[92m17:20:41 - openhands:INFO[0m: llm_registry.py:87 - [LLM registry 7af2f79e-398f-4552-97d1-f22122154d46]: Registering service for agent
+[92m17:20:41 - openhands:WARNING[0m: local_runtime.py:159 - Initializing LocalRuntime. WARNING: NO SANDBOX IS USED. This is an experimental feature, please report issues to https://github.com/All-Hands-AI/OpenHands/issues. `run_as_openhands` will be ignored since the current user will be used to launch the server. We highly recommend using a sandbox (eg. DockerRuntime) unless you are running in a controlled environment.
+User ID: 0. Username: None.
+[92m17:20:41 - openhands:WARNING[0m: local_runtime.py:250 - Workspace base path is set to /workspace/pydantic__pydantic-settings-1128. It will be used as the path for the agent to run in. Be careful, the agent can EDIT files in this directory!
+[92m17:20:41 - openhands:INFO[0m: local_runtime.py:267 - Using workspace directory: /workspace/pydantic__pydantic-settings-1128
+[92m17:20:41 - openhands:INFO[0m: local_runtime.py:632 - Creating a server
+[92m17:20:41 - openhands:INFO[0m: local_runtime.py:672 - Starting server with command: ['/app/.venv/bin/python', '-u', '-m', 'openhands.runtime.action_execution_server', '34255', '--working-dir', '/workspace/pydantic__pydantic-settings-1128', '--plugins', 'agent_skills', 'jupyter', '--username', 'openhands', '--user-id', '1000', '--no-enable-browser']
+[92m17:20:41 - openhands:INFO[0m: local_runtime.py:365 - [runtime baseline_pydanti-12fbc01efc7dd0e] Waiting for server to become ready at http://localhost:34255...
+[92m17:20:48 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:48 - openhands:WARNING[0m: action_execution_server.py:654 - Starting Action Execution Server
+[92m17:20:48 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:48 - openhands:INFO[0m: action_execution_server.py:680 - Starting file viewer server
+[92m17:20:48 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:48 - openhands:INFO[0m: file_viewer_server.py:92 - File viewer server URL saved to /tmp/oh-server-url: http://localhost:34375
+[92m17:20:48 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:48 - openhands:INFO[0m: file_viewer_server.py:93 - Starting file viewer server on port 34375
+[92m17:20:48 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:48 - openhands:INFO[0m: action_execution_server.py:685 - File viewer server started at http://localhost:34375
+[92m17:20:48 - openhands:INFO[0m: local_runtime.py:714 - server: /app/.venv/lib/python3.13/site-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+[92m17:20:48 - openhands:INFO[0m: local_runtime.py:714 - server: warnings.warn(  # deprecated in 14.0 - 2024-11-09
+[92m17:20:48 - openhands:INFO[0m: local_runtime.py:714 - server: /app/.venv/lib/python3.13/site-packages/uvicorn/protocols/websockets/websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+[92m17:20:48 - openhands:INFO[0m: local_runtime.py:714 - server: from websockets.server import WebSocketServerProtocol
+[92m17:20:48 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:48 - openhands:INFO[0m: action_execution_server.py:700 - Initializing ActionExecutor...
+[92m17:20:48 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:48 - openhands:WARNING[0m: runtime_init.py:70 - User `openhands` already exists with UID 42420. Skipping user setup.
+[92m17:20:48 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:48 - openhands:INFO[0m: action_execution_server.py:217 - No max memory limit set, using all available system memory
+[92m17:20:48 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:48 - openhands:INFO[0m: action_execution_server.py:232 - Browser environment is not enabled in config
+[92m17:20:55 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:55 - openhands:INFO[0m: action_execution_server.py:366 - Initializing by running 2 bash commands...
+[92m17:20:55 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:55 - openhands:INFO[0m: action_execution_server.py:710 - ActionExecutor initialized.
+[92m17:20:55 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:55 - openhands:INFO[0m: action_execution_server.py:720 - Initializing MCP Proxy Manager...
+[92m17:20:55 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:55 - openhands.runtime.mcp.proxy.manager:INFO[0m: manager.py:58 - No MCP servers configured for FastMCP Proxy, skipping initialization.
+[92m17:20:55 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:55 - openhands.runtime.mcp.proxy.manager:INFO[0m: manager.py:92 - No MCP servers configured for FastMCP Proxy, skipping mount.
+[92m17:20:58 - openhands:INFO[0m: base.py:1056 - Successfully configured git: name=openhands, email=openhands@all-hands.dev
+[92m17:20:58 - openhands:INFO[0m: base.py:890 - [runtime baseline_pydanti-12fbc01efc7dd0e] Selected repo: None, loading microagents from /workspace/pydantic__pydantic-settings-1128/.openhands/microagents (inside runtime)
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: [Errno 2] No such file or directory: '/workspace/pydantic__pydantic-settings-1128/.openhands_instructions'
+[92m17:20:58 - openhands:INFO[0m: base.py:637 - [runtime baseline_pydanti-12fbc01efc7dd0e] Attempting to list files in repository microagents directory: /workspace/pydantic__pydantic-settings-1128/.openhands/microagents
+[92m17:20:58 - openhands:INFO[0m: memory.py:261 - Loading user workspace microagents: []
+[92m17:20:58 - openhands:WARNING[0m: mcp_config.py:351 - No search engine API key found, skipping search engine
+[92m17:20:58 - openhands:WARNING[0m: utils.py:320 - Added microagent stdio server: fetch
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:58 - openhands:INFO[0m: action_execution_server.py:866 - Updating MCP server with tools: [
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: {
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: "name": "fetch",
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: "command": "uvx",
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: "args": [
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: "mcp-server-fetch"
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: ],
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: "env": {}
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: }
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: ]
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:58 - openhands.runtime.mcp.proxy.manager:INFO[0m: manager.py:72 - FastMCP Proxy authentication disabled
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:58 - openhands.runtime.mcp.proxy.manager:INFO[0m: manager.py:80 - FastMCP Proxy initialized successfully
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:58 - openhands.runtime.mcp.proxy.manager:INFO[0m: manager.py:128 - Mounted FastMCP Proxy app at /mcp
+[92m17:20:58 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:20:58 - openhands:INFO[0m: action_execution_server.py:872 - MCP Proxy Manager updated and remounted successfully
+[92m17:20:58 - openhands:INFO[0m: action_execution_client.py:438 - [runtime baseline_pydanti-12fbc01efc7dd0e] Updated MCP config: []
+[92m17:20:58 - openhands:INFO[0m: utils.py:127 - Initializing MCP agent for url='http://localhost:34255/mcp/sse' api_key='******' with SSE connection...
+[92m17:20:58 - openhands:ERROR[0m: client.py:103 - McpError connecting to http://localhost:34255/mcp/sse: Client failed to connect: [Errno 2] No such file or directory: 'uvx'
+[92m17:20:58 - openhands:ERROR[0m: utils.py:152 - Failed to connect to url='http://localhost:34255/mcp/sse' api_key='******': Client failed to connect: [Errno 2] No such file or directory: 'uvx'
+Traceback (most recent call last):
+  File "/app/openhands/mcp/utils.py", line 138, in create_mcp_clients
+    await client.connect_http(server, conversation_id=conversation_id)
+  File "/app/openhands/mcp/client.py", line 100, in connect_http
+    await self._initialize_and_list_tools()
+  File "/app/openhands/mcp/client.py", line 41, in _initialize_and_list_tools
+    tools = await self.client.list_tools()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.13/site-packages/fastmcp/client/client.py", line 823, in list_tools
+    result = await self.list_tools_mcp()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.13/site-packages/fastmcp/client/client.py", line 811, in list_tools_mcp
+    result = await self.session.list_tools()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.13/site-packages/mcp/client/session.py", line 368, in list_tools
+    result = await self.send_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/app/.venv/lib/python3.13/site-packages/mcp/shared/session.py", line 286, in send_request
+    raise McpError(response_or_error.error)
+mcp.shared.exceptions.McpError: Client failed to connect: [Errno 2] No such file or directory: 'uvx'
+[92m17:20:58 - openhands:INFO[0m: utils.py:334 - Loaded 0 MCP tools: []
+[92m17:20:58 - openhands:INFO[0m: agent.py:169 - Setting 0 MCP tools for agent CodeActAgent: []
+[92m17:20:58 - openhands:INFO[0m: agent.py:181 - Tools updated for agent CodeActAgent, total 7: ['execute_bash', 'think', 'finish', 'browser', 'execute_ipython_cell', 'task_tracker', 'str_replace_editor']
+[92m17:20:58 - openhands:INFO[0m: state_tracker.py:94 - AgentController baseline_pydanti-12fbc01efc7dd0e - created new state. start_id: 0
+17:20:58 - USER_ACTION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] **MessageAction** (source=EventSource.USER)
+CONTENT: You are an autonomous software engineering agent. Resolve the following issue in the repository located at /workspace/pydantic__pydantic-settings-1128.
+Explore the codebase, reproduce the issue, implement the fix, and verify with existing tests. Do not modify test files unless required.
+
+Issue Description:
+Fix CLI serialization of None-valued enums
+
+## Summary
+
+Fixes #1127. A valid `Enum` member with value `None` currently serializes as `"None"`, which the default CLI parser rejects. Normalize the enum before applying the existing configured null-token rule:
+
+```diff
+ _serialize_value(value)
+-  handle None
+   unwrap Enum.value
++  handle None
+   format containers or scalar
+```
+
+Adds named and positional round-trip regressions for the default token, `cli_avoid_json`, custom tokens, and `env_parse_none_str` precedence. No dependency or lockfile changes.
+
+## Evidence
+
+- **Before:** the five new regression cases on unchanged main: **4 failed, 1 passed**. Public API reproduction emitted `['--mode', 'None']` and failed to parse; manual `null` parsed as the enum member.
+  **After:** **5 passed**; configured tokens round-trip.
+- Locked Python 3.13.17/macOS: `make lint mypy test` passed (**1,398 passed, 5 skipped**; baseline **1,393 passed, 5 skipped**). Ruff/format and mypy passed.
+- Separate environment from the same `uv.lock`, with PyYAML removed and `UV_NO_SYNC=1`: `make test` passed (**1,359 passed, 29 skipped**). Combined local coverage: **99.24% overall**, **100.00% library**; both repository coverage thresholds passed. This combines the two local dependency configurations, not the OS/Python CI matrix.
+- All configured pre-commit hooks passed, including the normal commit hook. An initial Go bootstrap download ended with TLS EOF; a retry succeeded. An initial local coverage run missed the YAML ImportError lines; the no-PyYAML run above covers them.
+- Independent AI review and primary-agent rerun of 26 public-API boundaries: all passed, including nested/BaseModel cases; the 20 already-successful baseline controls have identical outputs and readback. Socket connections blocked: 0 attempts.
+
+**Applicable CI acceptance passed:** [CI41582533965](https://github.com/pydantic/pydantic-settings/actions/runs/41582533965) completed successfully for unchanged head `7ecfbdee542ef42ec3bb510a208688de62f6ad4b`. The primary agent independently read the actual logs from all 15 OS/Python legs (Linux/macOS/Windows × Python 3.11–3.15), each running both with and without PyYAML: 30 real test runs, all successful. Upstream combined coverage is **99.24% overall / 100.00% library**, both required thresholds passed; lint and aggregate `check` passed. The optional release job was skipped; no release or deployment occurred.
+
+Ready for review. Skips are not passes; live cloud/provider behavior was not tested.
+
+## Merge Danger
+
+**Door:** two-way; a small formatter change can be reverted without migration.
+
+**Blast Radius:** CLI. Only the order of enum unwrapping and the existing null-token check changes. Null-like string ambiguity and optional-union parsing are outside this fix.
+
+Implemented and reviewed with OpenAI Codex. No human review is claimed.
+[92m17:20:58 - openhands:INFO[0m: agent_controller.py:645 - [Agent Controller baseline_pydanti-12fbc01efc7dd0e] Setting agent(CodeActAgent) state from AgentState.LOADING to AgentState.RUNNING
+[92m17:20:58 - openhands:INFO[0m: memory.py:244 - Microagent 'docker' triggered by keyword 'container'
+[92m17:20:58 - openhands:INFO[0m: memory.py:244 - Microagent 'gitlab' triggered by keyword 'git'
+[92m17:20:58 - openhands:INFO[0m: memory.py:244 - Microagent 'github' triggered by keyword 'github'
+[92m17:20:58 - openhands:INFO[0m: conversation_stats.py:65 - Saved conversation stats
+17:20:58 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] AgentStateChangedObservation(content='', agent_state='running', reason='', observation=<ObservationType.AGENT_STATE_CHANGED: 'agent_state_changed'>)
+17:20:58 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] **RecallObservation**
+recall_type=RecallType.WORKSPACE_CONTEXT, repo_name=, repo_instructions=..., runtime_hosts={'http://localhost:38663': 45620}, additional_agent_instructions=..., date=2026-12-18custom_secrets_descriptions={}, conversation_instructions=..., microagent_knowledge=docker, gitlab, github
+17:21:58 - ACTION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] FileReadAction(path='/workspace/pydantic__pydantic-settings-1128', start=0, end=-1, thought="Let's start by exploring the codebase to understand the issue. I'll use the `str_replace_editor` tool to view the relevant files and identify where the serialization of `None`-valued enums occurs.", action=<ActionType.READ: 'read'>, security_risk=<ActionSecurityRisk.UNKNOWN: -1>, impl_source=<FileReadSource.OH_ACI: 'oh_aci'>, view_range=None)
+[92m17:21:59 - openhands:INFO[0m: local_runtime.py:714 - server: [Errno 21] Is a directory: '/workspace/pydantic__pydantic-settings-1128'
+17:21:59 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] [Read from /workspace/pydantic__pydantic-settings-1128 is successful.]
+Here's the files and directories up to 2 levels deep in /workspace/pydantic__pydantic-settings-1128, excluding hidden items:
+/workspace/pydantic__pydantic-settings-1128/
+/workspace/pydantic__pydantic-settings-1128/LICENSE
+/workspace/pydantic__pydantic-settings-1128/Makefile
+/workspace/pydantic__pydantic-settings-1128/README.md
+/workspace/pydantic__pydantic-settings-1128/docs/
+/workspace/pydantic__pydantic-settings-1128/docs/extra/
+/workspace/pydantic__pydantic-settings-1128/docs/favicon.png
+/workspace/pydantic__pydantic-settings-1128/docs/index.md
+/workspace/pydantic__pydantic-settings-1128/docs/logo-white.svg
+/workspace/pydantic__pydantic-settings-1128/docs/theme/
+/workspace/pydantic__pydantic-settings-1128/mkdocs.yml
+/workspace/pydantic__pydantic-settings-1128/pydantic_settings/
+/workspace/pydantic__pydantic-settings-1128/pydantic_settings/__init__.py
+/workspace/pydantic__pydantic-settings-1128/pydantic_settings/exceptions.py
+/workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py
+/workspace/pydantic__pydantic-settings-1128/pydantic_settings/py.typed
+/workspace/pydantic__pydantic-settings-1128/pydantic_settings/sources/
+/workspace/pydantic__pydantic-settings-1128/pydantic_settings/utils.py
+/workspace/pydantic__pydantic-settings-1128/pydantic_settings/version.py
+/workspace/pydantic__pydantic-settings-1128/pyproject.toml
+/workspace/pydantic__pydantic-settings-1128/tests/
+/workspace/pydantic__pydantic-settings-1128/tests/conftest.py
+/workspace/pydantic__pydantic-settings-1128/tests/example_test_config.json
+/workspace/pydantic__pydantic-settings-1128/tests/test_docs.py
+/workspace/pydantic__pydantic-settings-1128/tests/test_precedence_and_merging.py
+/workspace/pydantic__pydantic-settings-1128/tests/test_settings.py
+/workspace/pydantic__pydantic-settings-1128/tests/test_source_aws_secrets_manager.py
+/workspace/pydantic__pydantic-settings-1128/tests/test_source_aws_systems_manager.py
+/workspace/pydantic__pydantic-settings-1128/tests/test_source_azure_key_vault.py
+/workspace/pydantic__pydantic-settings-1128/tests/test_source_cli.py
+/workspace/pydantic__pydantic-settings-1128/tests/test_source_gcp_secret_manager.py
+/workspace/pydantic__pydantic-settings-1128/tests/test_source_json.py
+/workspace/pydantic__pydantic-settings-1128/tests/test_source_nested_secrets.py
+/workspace/pydantic__pydantic-settings-1128/tests/test_source_pyproject_toml.py
+/workspace/pydantic__pydantic-settings-1128/tests/test_source_toml.py
+/workspace/pydantic__pydantic-settings-1128/tests/test_source_yaml.py
+/workspace/pydantic__pydantic-settings-1128/tests/test_utils.py
+/workspace/pydantic__pydantic-settings-1128/uv.lock
+
+5 hidden files/directories in this directory are excluded. You can use 'ls -la /workspace/pydantic__pydantic-settings-1128' to see them.
+17:23:01 - ACTION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] FileReadAction(path='/workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py', start=0, end=-1, thought="Based on the directory structure, the most relevant files for this issue are likely to be in the `pydantic_settings` directory, particularly `main.py` and `utils.py`. Let's view the contents of `main.py` to understand where the serialization logic might be implemented.", action=<ActionType.READ: 'read'>, security_risk=<ActionSecurityRisk.UNKNOWN: -1>, impl_source=<FileReadSource.OH_ACI: 'oh_aci'>, view_range=None)
+17:23:01 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] [Read from /workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py is successful.]
+Here's the result of running `cat -n` on /workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py:
+     1	from __future__ import annotations as _annotations
+     2	
+     3	import asyncio
+     4	import inspect
+     5	import re
+     6	import threading
+     7	import warnings
+     8	from argparse import Namespace
+     9	from collections.abc import Mapping
+    10	from types import SimpleNamespace
+    11	from typing import Any, ClassVar, Literal, Self, TextIO, TypeVar, cast
+    12	from weakref import WeakKeyDictionary
+    13	
+    14	from pydantic import AliasChoices, AliasPath, ConfigDict
+    15	from pydantic._internal._config import config_keys
+    16	from pydantic._internal._utils import is_model_class
+    17	from pydantic.dataclasses import is_pydantic_dataclass
+    18	from pydantic.fields import FieldInfo
+    19	from pydantic.main import BaseModel
+    20	
+    21	from .exceptions import SettingsError
+    22	from .sources import (
+    23	    ENV_FILE_SENTINEL,
+    24	    CliSettingsSource,
+    25	    ConfigFileSourceType,
+    26	    DefaultSettingsSource,
+    27	    DotenvFiltering,
+    28	    DotEnvSettingsSource,
+    29	    DotenvType,
+    30	    EnvPrefixTarget,
+    31	    EnvSettingsSource,
+    32	    InitSettingsSource,
+    33	    JsonConfigSettingsSource,
+    34	    NestedSecretsSettingsSource,
+    35	    PathType,
+    36	    PydanticBaseSettingsSource,
+    37	    PydanticModel,
+    38	    PyprojectTomlConfigSettingsSource,
+    39	    SecretsSettingsSource,
+    40	    TomlConfigSettingsSource,
+    41	    YamlConfigSettingsSource,
+    42	    get_subcommand,
+    43	)
+    44	from .sources.base import _unwrap_optional_annotation
+    45	from .sources.utils import (
+    46	    InitState,
+    47	    _get_alias_names,
+    48	    _get_model_config,
+    49	    _resolve_setting,
+    50	    _validate_by_alias_enabled,
+    51	    _validate_by_name_enabled,
+    52	    _warn_if_field_info_incomplete,
+    53	)
+    54	from .utils import _debug_logging_enabled, deep_update, logger
+    55	
+    56	T = TypeVar('T')
+    57	
+    58	_settings_cache: WeakKeyDictionary[type[BaseSettings], BaseSettings] = WeakKeyDictionary()
+    59	_settings_cache_locks: WeakKeyDictionary[type[BaseSettings], threading.Lock] = WeakKeyDictionary()
+    60	_settings_cache_guard = threading.Lock()
+    61	
+    62	
+    63	class SettingsConfigDict(ConfigDict, total=False):
+    64	    case_sensitive: bool
+    65	    nested_model_default_partial_update: bool | None
+    66	    env_prefix: str
+    67	    env_prefix_target: EnvPrefixTarget
+    68	    env_file: DotenvType | None
+    69	    env_file_encoding: str | None
+    70	    dotenv_filtering: DotenvFiltering | None
+    71	    env_ignore_empty: bool
+    72	    env_nested_delimiter: str | None
+    73	    env_nested_max_split: int | None
+    74	    env_parse_none_str: str | None
+    75	    env_parse_enums: bool | None
+    76	    cli_prog_name: str | None
+    77	    cli_parse_args: bool | list[str] | tuple[str, ...] | None
+    78	    cli_parse_none_str: str | None
+    79	    cli_hide_none_type: bool
+    80	    cli_avoid_json: bool
+    81	    cli_enforce_required: bool
+    82	    cli_use_class_docs_for_groups: bool
+    83	    cli_show_env_vars: bool
+    84	    cli_exit_on_error: bool
+    85	    cli_prefix: str
+    86	    cli_flag_prefix_char: str
+    87	    cli_implicit_flags: bool | Literal['dual', 'toggle'] | None
+    88	    cli_ignore_unknown_args: bool | None
+    89	    cli_kebab_case: bool | Literal['all', 'no_enums'] | None
+    90	    cli_shortcuts: Mapping[str, str | list[str]] | None
+    91	    secrets_dir: PathType | None
+    92	    secrets_dir_missing: Literal['ok', 'warn', 'error'] | None
+    93	    secrets_dir_max_size: int | None
+    94	    secrets_case_sensitive: bool | None
+    95	    secrets_prefix: str | None
+    96	    secrets_nested_delimiter: str | None
+    97	    secrets_nested_subdir: bool | None
+    98	    json_file: ConfigFileSourceType | None
+    99	    json_file_encoding: str | None
+   100	    yaml_file: ConfigFileSourceType | None
+   101	    yaml_file_encoding: str | None
+   102	    yaml_config_section: str | None
+   103	    """
+   104	    Specifies the section in a YAML file from which to load the settings.
+   105	    Supports dot-notation for nested paths (e.g., 'config.app.settings').
+   106	    If provided, the settings will be loaded from the specified section.
+   107	    This is useful when the YAML file contains multiple configuration sections
+   108	    and you only want to load a specific subset into your settings model.
+   109	    """
+   110	
+   111	    env_file_depth: int
+   112	    """
+   113	    Number of levels **up** from the current working directory to attempt to find the env file.
+   114	
+   115	    This is only used when the env file is not found in the current working directory.
+   116	    """
+   117	
+   118	    pyproject_toml_depth: int
+   119	    """
+   120	    Number of levels **up** from the current working directory to attempt to find a pyproject.toml
+   121	    file.
+   122	
+   123	    This is only used when a pyproject.toml file is not found in the current working directory.
+   124	    """
+   125	
+   126	    pyproject_toml_table_header: tuple[str, ...]
+   127	    """
+   128	    Header of the TOML table within a pyproject.toml file to use when filling variables.
+   129	    This is supplied as a `tuple[str, ...]` instead of a `str` to accommodate for headers
+   130	    containing a `.`.
+   131	
+   132	    For example, `toml_table_header = ("tool", "my.tool", "foo")` can be used to fill variable
+   133	    values from a table with header `[tool."my.tool".foo]`.
+   134	
+   135	    To use the root table, exclude this config setting or provide an empty tuple.
+   136	    """
+   137	
+   138	    toml_file: ConfigFileSourceType | None
+   139	
+   140	    toml_table_header: tuple[str, ...]
+   141	    """
+   142	    Header of the TOML table in a TOML file to use when filling variables.
+   143	    Similar to `pyproject_toml_table_header`, but for generic TOML file handling.
+   144	
+   145	    Default is to use the root table, i.e. no table header.
+   146	    """
+   147	    enable_decoding: bool
+   148	
+   149	
+   150	# Extend `config_keys` by pydantic settings config keys to
+   151	# support setting config through class kwargs.
+   152	# Pydantic uses `config_keys` in `pydantic._internal._config.ConfigWrapper.for_model`
+   153	# to extract config keys from model kwargs, So, by adding pydantic settings keys to
+   154	# `config_keys`, they will be considered as valid config keys and will be collected
+   155	# by Pydantic.
+   156	config_keys |= set(SettingsConfigDict.__annotations__.keys())
+   157	
+   158	
+   159	class BaseSettings(BaseModel):
+   160	    """
+   161	    Base class for settings, allowing values to be overridden by environment variables.
+   162	
+   163	    This is useful in production for secrets you do not wish to save in code, it plays nicely with docker(-compose),
+   164	    Heroku and any 12 factor app design.
+   165	
+   166	    All the below attributes can be set via `model_config`.
+   167	
+   168	    Args:
+   169	        _case_sensitive: Whether environment and CLI variable names should be read with case-sensitivity.
+   170	            Defaults to `None`.
+   171	        _nested_model_default_partial_update: Whether to allow partial updates on nested model default object fields.
+   172	            Defaults to `False`.
+   173	        _env_prefix: Prefix for all environment variables. Defaults to `None`.
+   174	        _env_prefix_target: Targets to which `_env_prefix` is applied. Default: `variable`.
+   175	        _env_file: The env file(s) to load settings values from. Defaults to `Path('')`, which
+   176	            means that the value from `model_config['env_file']` should be used. You can also pass
+   177	            `None` to indicate that environment variables should not be loaded from an env file.
+   178	        _env_file_encoding: The env file encoding, e.g. `'latin-1'`. Defaults to `None`.
+   179	        _env_file_depth: The number of parent directories of the current working directory to
+   180	            search for the env file if it is not found there. Defaults to `0` (no search).
+   181	        _env_ignore_empty: Ignore environment variables where the value is an empty string. Default to `False`.
+   182	        _env_nested_delimiter: The nested env values delimiter. Defaults to `None`.
+   183	        _env_nested_max_split: The nested env values maximum nesting. Defaults to `None`, which means no limit.
+   184	        _env_parse_none_str: The env string value that should be parsed (e.g. "null", "void", "None", etc.)
+   185	            into `None` type(None). Defaults to `None` type(None), which means no parsing should occur.
+   186	        _env_parse_enums: Parse enum field names to values. Defaults to `None.`, which means no parsing should occur.
+   187	        _cli_prog_name: The CLI program name to display in help text. Defaults to `None` if _cli_parse_args is `None`.
+   188	            Otherwise, defaults to sys.argv[0].
+   189	        _cli_parse_args: The list of CLI arguments to parse. Defaults to None.
+   190	            If set to `True`, defaults to sys.argv[1:].
+   191	        _cli_settings_source: Override the default CLI settings source with a user defined instance. Defaults to None.
+   192	        _cli_parse_none_str: The CLI string value that should be parsed (e.g. "null", "void", "None", etc.) into
+   193	            `None` type(None). Defaults to _env_parse_none_str value if set. Otherwise, defaults to "null" if
+   194	            _cli_avoid_json is `False`, and "None" if _cli_avoid_json is `True`.
+   195	        _cli_hide_none_type: Hide `None` values in CLI help text. Defaults to `False`.
+   196	        _cli_avoid_json: Avoid complex JSON objects in CLI help text. Defaults to `False`.
+   197	        _cli_enforce_required: Enforce required fields at the CLI. Defaults to `False`.
+   198	        _cli_use_class_docs_for_groups: Use class docstrings in CLI group help text instead of field descriptions.
+   199	            Defaults to `False`.
+   200	        _cli_show_env_vars: Show resolved environment variable names in CLI help text. Defaults to `False`.
+   201	        _cli_exit_on_error: Determines whether or not the internal parser exits with error info when an error occurs.
+   202	            Defaults to `True`.
+   203	        _cli_prefix: The root parser command line arguments prefix. Defaults to "".
+   204	        _cli_flag_prefix_char: The flag prefix character to use for CLI optional arguments. Defaults to '-'.
+   205	        _cli_implicit_flags: Controls how `bool` fields are exposed as CLI flags.
+   206	
+   207	            - False (default): no implicit flags are generated; booleans must be set explicitly (e.g. --flag=true).
+   208	            - True / 'dual': optional boolean fields generate both positive and negative forms (--flag and --no-flag).
+   209	            - 'toggle': required boolean fields remain in 'dual' mode, while optional boolean fields generate a single
+   210	              flag aligned with the default value (if default=False, expose --flag; if default=True, expose --no-flag).
+   211	        _cli_ignore_unknown_args: Whether to ignore unknown CLI args and parse only known ones. Defaults to `False`.
+   212	        _cli_kebab_case: CLI args use kebab case. Defaults to `False`.
+   213	        _cli_shortcuts: Mapping of target field name to alias names. Defaults to `None`.
+   214	        _secrets_dir: The secret files directory or a sequence of directories. Defaults to `None`.
+   215	        _build_sources: Pre-initialized sources and init kwargs to use for building instantiation values.
+   216	            Defaults to `None`.
+   217	    """
+   218	
+   219	    # Note: when adding new parameters, make sure to use `object` instead of `Any` to avoid issues with the Mypy plugin
+   220	    # when used with `--disallow-any-explicit`. If `Any` needs to be used as a generic parameter for variance (e.g. in `_build_sources`),
+   221	    # make sure to update the Pydantic Mypy plugin accordingly.
+   222	    def __init__(
+   223	        __pydantic_self__,
+   224	        _case_sensitive: bool | None = None,
+   225	        _nested_model_default_partial_update: bool | None = None,
+   226	        _env_prefix: str | None = None,
+   227	        _env_prefix_target: EnvPrefixTarget | None = None,
+   228	        _env_file: DotenvType | None = ENV_FILE_SENTINEL,
+   229	        _env_file_encoding: str | None = None,
+   230	        _env_file_depth: int | None = None,
+   231	        _env_ignore_empty: bool | None = None,
+   232	        _env_nested_delimiter: str | None = None,
+   233	        _env_nested_max_split: int | None = None,
+   234	        _env_parse_none_str: str | None = None,
+   235	        _env_parse_enums: bool | None = None,
+   236	        _cli_prog_name: str | None = None,
+   237	        _cli_parse_args: bool | list[str] | tuple[str, ...] | None = None,
+   238	        _cli_settings_source: CliSettingsSource[Any] | None = None,
+   239	        _cli_parse_none_str: str | None = None,
+   240	        _cli_hide_none_type: bool | None = None,
+   241	        _cli_avoid_json: bool | None = None,
+   242	        _cli_enforce_required: bool | None = None,
+   243	        _cli_use_class_docs_for_groups: bool | None = None,
+   244	        _cli_show_env_vars: bool | None = None,
+   245	        _cli_exit_on_error: bool | None = None,
+   246	        _cli_prefix: str | None = None,
+   247	        _cli_flag_prefix_char: str | None = None,
+   248	        _cli_implicit_flags: bool | Literal['dual', 'toggle'] | None = None,
+   249	        _cli_ignore_unknown_args: bool | None = None,
+   250	        _cli_kebab_case: bool | Literal['all', 'no_enums'] | None = None,
+   251	        _cli_shortcuts: Mapping[str, str | list[str]] | None = None,
+   252	        _secrets_dir: PathType | None = None,
+   253	        _build_sources: tuple[tuple[PydanticBaseSettingsSource, ...], dict[str, Any]] | None = None,
+   254	        **values: Any,
+   255	    ) -> None:
+   256	        sources, init_kwargs = (
+   257	            _build_sources
+   258	            if _build_sources is not None
+   259	            else __pydantic_self__.__class__._settings_init_sources(
+   260	                _case_sensitive=_case_sensitive,
+   261	                _nested_model_default_partial_update=_nested_model_default_partial_update,
+   262	                _env_prefix=_env_prefix,
+   263	                _env_prefix_target=_env_prefix_target,
+   264	                _env_file=_env_file,
+   265	                _env_file_encoding=_env_file_encoding,
+   266	                _env_file_depth=_env_file_depth,
+   267	                _env_ignore_empty=_env_ignore_empty,
+   268	                _env_nested_delimiter=_env_nested_delimiter,
+   269	                _env_nested_max_split=_env_nested_max_split,
+   270	                _env_parse_none_str=_env_parse_none_str,
+   271	                _env_parse_enums=_env_parse_enums,
+   272	                _cli_prog_name=_cli_prog_name,
+   273	                _cli_parse_args=_cli_parse_args,
+   274	                _cli_settings_source=_cli_settings_source,
+   275	                _cli_parse_none_str=_cli_parse_none_str,
+   276	                _cli_hide_none_type=_cli_hide_none_type,
+   277	                _cli_avoid_json=_cli_avoid_json,
+   278	                _cli_enforce_required=_cli_enforce_required,
+   279	                _cli_use_class_docs_for_groups=_cli_use_class_docs_for_groups,
+   280	                _cli_show_env_vars=_cli_show_env_vars,
+   281	                _cli_exit_on_error=_cli_exit_on_error,
+   282	                _cli_prefix=_cli_prefix,
+   283	                _cli_flag_prefix_char=_cli_flag_prefix_char,
+   284	                _cli_implicit_flags=_cli_implicit_flags,
+   285	                _cli_ignore_unknown_args=_cli_ignore_unknown_args,
+   286	                _cli_kebab_case=_cli_kebab_case,
+   287	                _cli_shortcuts=_cli_shortcuts,
+   288	                _secrets_dir=_secrets_dir,
+   289	                _init_kwargs=values,
+   290	            )
+   291	        )
+   292	
+   293	        super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+   294	
+   295	    @classmethod
+   296	    def settings_cached(cls) -> Self:
+   297	        """Return the cached default settings instance for this settings class.
+   298	
+   299	        The instance is constructed on first use and reused afterwards. Subclasses are cached
+   300	        separately, so caching a class does not affect its parents or children.
+   301	        """
+   302	        with _settings_cache_guard:
+   303	            settings = _settings_cache.get(cls)
+   304	            if settings is not None:
+   305	                return cast(Self, settings)
+   306	            lock = _settings_cache_locks.get(cls)
+   307	            if lock is None:
+   308	                lock = _settings_cache_locks.setdefault(cls, threading.Lock())
+   309	
+   310	        # The settings are constructed without holding `_settings_cache_guard` so that sources
+   311	        # which wait on other threads, e.g. cloud secret managers, cannot deadlock the cache,
+   312	        # and so that unrelated settings classes can be loaded concurrently. The per-class lock
+   313	        # keeps a class from being built more than once.
+   314	        with lock:
+   315	            with _settings_cache_guard:
+   316	                settings = _settings_cache.get(cls)
+   317	            if settings is None:
+   318	                settings = cls()
+   319	                with _settings_cache_guard:
+   320	                    _settings_cache[cls] = settings
+   321	            return cast(Self, settings)
+   322	
+   323	    @classmethod
+   324	    def settings_clear_cache(cls) -> None:
+   325	        """Remove the cached default settings instance for this settings class, if any.
+   326	
+   327	        Only the cache entry for this exact class is removed. Subclasses keep their own cached
+   328	        instances and must be cleared individually.
+   329	
+   330	        A `settings_cached()` call already in flight may still return the instance it was
+   331	        building, so clearing does not retroactively invalidate references other threads hold.
+   332	        """
+   333	        with _settings_cache_guard:
+   334	            _settings_cache.pop(cls, Non<response clipped><NOTE>Due to the max output limit, only part of this file has been shown to you. You should retry this tool after you have searched inside the file with `grep -n` in order to find the line numbers of what you are looking for.</NOTE>
+
+17:25:27 - ACTION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] **MessageAction** (source=EventSource.AGENT)
+CONTENT: It looks like the file is quite long, and due to the output limit, only part of it has been shown to you. You should retry this tool after you have searched inside the file with `grep -n` in order to find the line numbers of what you are looking for.
+
+For example, if you want to search for the serialization of `None`-valued enums, you can use the following command:
+
+```bash
+grep -n 'None' /workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py
+```
+
+This will give you the line numbers where `None` is mentioned, which you can then use to navigate to those lines in the file. Once you have located the relevant lines, you can use the `str_replace_editor` tool to view and edit the file as needed.
+[92m17:25:27 - openhands:INFO[0m: agent_controller.py:645 - [Agent Controller baseline_pydanti-12fbc01efc7dd0e] Setting agent(CodeActAgent) state from AgentState.RUNNING to AgentState.AWAITING_USER_INPUT
+[92m17:25:27 - openhands:INFO[0m: conversation_stats.py:65 - Saved conversation stats
+17:25:27 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] AgentStateChangedObservation(content='', agent_state='awaiting_user_input', reason='', observation=<ObservationType.AGENT_STATE_CHANGED: 'agent_state_changed'>)
+17:25:27 - USER_ACTION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] **MessageAction** (source=EventSource.USER)
+CONTENT: Please continue on whatever approach you think is suitable.
+If you think you have solved the task, please finish the interaction.
+IMPORTANT: YOU SHOULD NEVER ASK FOR HUMAN RESPONSE.
+
+[92m17:25:27 - openhands:INFO[0m: agent_controller.py:645 - [Agent Controller baseline_pydanti-12fbc01efc7dd0e] Setting agent(CodeActAgent) state from AgentState.AWAITING_USER_INPUT to AgentState.RUNNING
+[92m17:25:27 - openhands:INFO[0m: conversation_stats.py:65 - Saved conversation stats
+17:25:27 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] NullObservation(content='', observation=<ObservationType.NULL: 'null'>)
+17:26:19 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] AgentStateChangedObservation(content='', agent_state='running', reason='', observation=<ObservationType.AGENT_STATE_CHANGED: 'agent_state_changed'>)
+17:26:19 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] **ErrorObservation**
+Missing required parameters for function 'execute_bash': {'command'}
+17:28:12 - ACTION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] FileReadAction(path='/workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py', start=0, end=-1, thought="I apologize for the oversight. Let's continue with the approach of searching for the serialization of `None`-valued enums in the `main.py` file.\n\nI'll use the `str_replace_editor` tool to search for occurrences of `None` in the file and then review them.", action=<ActionType.READ: 'read'>, security_risk=<ActionSecurityRisk.UNKNOWN: -1>, impl_source=<FileReadSource.OH_ACI: 'oh_aci'>, view_range=None)
+17:28:12 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] [Read from /workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py is successful.]
+Here's the result of running `cat -n` on /workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py:
+     1	from __future__ import annotations as _annotations
+     2	
+     3	import asyncio
+     4	import inspect
+     5	import re
+     6	import threading
+     7	import warnings
+     8	from argparse import Namespace
+     9	from collections.abc import Mapping
+    10	from types import SimpleNamespace
+    11	from typing import Any, ClassVar, Literal, Self, TextIO, TypeVar, cast
+    12	from weakref import WeakKeyDictionary
+    13	
+    14	from pydantic import AliasChoices, AliasPath, ConfigDict
+    15	from pydantic._internal._config import config_keys
+    16	from pydantic._internal._utils import is_model_class
+    17	from pydantic.dataclasses import is_pydantic_dataclass
+    18	from pydantic.fields import FieldInfo
+    19	from pydantic.main import BaseModel
+    20	
+    21	from .exceptions import SettingsError
+    22	from .sources import (
+    23	    ENV_FILE_SENTINEL,
+    24	    CliSettingsSource,
+    25	    ConfigFileSourceType,
+    26	    DefaultSettingsSource,
+    27	    DotenvFiltering,
+    28	    DotEnvSettingsSource,
+    29	    DotenvType,
+    30	    EnvPrefixTarget,
+    31	    EnvSettingsSource,
+    32	    InitSettingsSource,
+    33	    JsonConfigSettingsSource,
+    34	    NestedSecretsSettingsSource,
+    35	    PathType,
+    36	    PydanticBaseSettingsSource,
+    37	    PydanticModel,
+    38	    PyprojectTomlConfigSettingsSource,
+    39	    SecretsSettingsSource,
+    40	    TomlConfigSettingsSource,
+    41	    YamlConfigSettingsSource,
+    42	    get_subcommand,
+    43	)
+    44	from .sources.base import _unwrap_optional_annotation
+    45	from .sources.utils import (
+    46	    InitState,
+    47	    _get_alias_names,
+    48	    _get_model_config,
+    49	    _resolve_setting,
+    50	    _validate_by_alias_enabled,
+    51	    _validate_by_name_enabled,
+    52	    _warn_if_field_info_incomplete,
+    53	)
+    54	from .utils import _debug_logging_enabled, deep_update, logger
+    55	
+    56	T = TypeVar('T')
+    57	
+    58	_settings_cache: WeakKeyDictionary[type[BaseSettings], BaseSettings] = WeakKeyDictionary()
+    59	_settings_cache_locks: WeakKeyDictionary[type[BaseSettings], threading.Lock] = WeakKeyDictionary()
+    60	_settings_cache_guard = threading.Lock()
+    61	
+    62	
+    63	class SettingsConfigDict(ConfigDict, total=False):
+    64	    case_sensitive: bool
+    65	    nested_model_default_partial_update: bool | None
+    66	    env_prefix: str
+    67	    env_prefix_target: EnvPrefixTarget
+    68	    env_file: DotenvType | None
+    69	    env_file_encoding: str | None
+    70	    dotenv_filtering: DotenvFiltering | None
+    71	    env_ignore_empty: bool
+    72	    env_nested_delimiter: str | None
+    73	    env_nested_max_split: int | None
+    74	    env_parse_none_str: str | None
+    75	    env_parse_enums: bool | None
+    76	    cli_prog_name: str | None
+    77	    cli_parse_args: bool | list[str] | tuple[str, ...] | None
+    78	    cli_parse_none_str: str | None
+    79	    cli_hide_none_type: bool
+    80	    cli_avoid_json: bool
+    81	    cli_enforce_required: bool
+    82	    cli_use_class_docs_for_groups: bool
+    83	    cli_show_env_vars: bool
+    84	    cli_exit_on_error: bool
+    85	    cli_prefix: str
+    86	    cli_flag_prefix_char: str
+    87	    cli_implicit_flags: bool | Literal['dual', 'toggle'] | None
+    88	    cli_ignore_unknown_args: bool | None
+    89	    cli_kebab_case: bool | Literal['all', 'no_enums'] | None
+    90	    cli_shortcuts: Mapping[str, str | list[str]] | None
+    91	    secrets_dir: PathType | None
+    92	    secrets_dir_missing: Literal['ok', 'warn', 'error'] | None
+    93	    secrets_dir_max_size: int | None
+    94	    secrets_case_sensitive: bool | None
+    95	    secrets_prefix: str | None
+    96	    secrets_nested_delimiter: str | None
+    97	    secrets_nested_subdir: bool | None
+    98	    json_file: ConfigFileSourceType | None
+    99	    json_file_encoding: str | None
+   100	    yaml_file: ConfigFileSourceType | None
+   101	    yaml_file_encoding: str | None
+   102	    yaml_config_section: str | None
+   103	    """
+   104	    Specifies the section in a YAML file from which to load the settings.
+   105	    Supports dot-notation for nested paths (e.g., 'config.app.settings').
+   106	    If provided, the settings will be loaded from the specified section.
+   107	    This is useful when the YAML file contains multiple configuration sections
+   108	    and you only want to load a specific subset into your settings model.
+   109	    """
+   110	
+   111	    env_file_depth: int
+   112	    """
+   113	    Number of levels **up** from the current working directory to attempt to find the env file.
+   114	
+   115	    This is only used when the env file is not found in the current working directory.
+   116	    """
+   117	
+   118	    pyproject_toml_depth: int
+   119	    """
+   120	    Number of levels **up** from the current working directory to attempt to find a pyproject.toml
+   121	    file.
+   122	
+   123	    This is only used when a pyproject.toml file is not found in the current working directory.
+   124	    """
+   125	
+   126	    pyproject_toml_table_header: tuple[str, ...]
+   127	    """
+   128	    Header of the TOML table within a pyproject.toml file to use when filling variables.
+   129	    This is supplied as a `tuple[str, ...]` instead of a `str` to accommodate for headers
+   130	    containing a `.`.
+   131	
+   132	    For example, `toml_table_header = ("tool", "my.tool", "foo")` can be used to fill variable
+   133	    values from a table with header `[tool."my.tool".foo]`.
+   134	
+   135	    To use the root table, exclude this config setting or provide an empty tuple.
+   136	    """
+   137	
+   138	    toml_file: ConfigFileSourceType | None
+   139	
+   140	    toml_table_header: tuple[str, ...]
+   141	    """
+   142	    Header of the TOML table in a TOML file to use when filling variables.
+   143	    Similar to `pyproject_toml_table_header`, but for generic TOML file handling.
+   144	
+   145	    Default is to use the root table, i.e. no table header.
+   146	    """
+   147	    enable_decoding: bool
+   148	
+   149	
+   150	# Extend `config_keys` by pydantic settings config keys to
+   151	# support setting config through class kwargs.
+   152	# Pydantic uses `config_keys` in `pydantic._internal._config.ConfigWrapper.for_model`
+   153	# to extract config keys from model kwargs, So, by adding pydantic settings keys to
+   154	# `config_keys`, they will be considered as valid config keys and will be collected
+   155	# by Pydantic.
+   156	config_keys |= set(SettingsConfigDict.__annotations__.keys())
+   157	
+   158	
+   159	class BaseSettings(BaseModel):
+   160	    """
+   161	    Base class for settings, allowing values to be overridden by environment variables.
+   162	
+   163	    This is useful in production for secrets you do not wish to save in code, it plays nicely with docker(-compose),
+   164	    Heroku and any 12 factor app design.
+   165	
+   166	    All the below attributes can be set via `model_config`.
+   167	
+   168	    Args:
+   169	        _case_sensitive: Whether environment and CLI variable names should be read with case-sensitivity.
+   170	            Defaults to `None`.
+   171	        _nested_model_default_partial_update: Whether to allow partial updates on nested model default object fields.
+   172	            Defaults to `False`.
+   173	        _env_prefix: Prefix for all environment variables. Defaults to `None`.
+   174	        _env_prefix_target: Targets to which `_env_prefix` is applied. Default: `variable`.
+   175	        _env_file: The env file(s) to load settings values from. Defaults to `Path('')`, which
+   176	            means that the value from `model_config['env_file']` should be used. You can also pass
+   177	            `None` to indicate that environment variables should not be loaded from an env file.
+   178	        _env_file_encoding: The env file encoding, e.g. `'latin-1'`. Defaults to `None`.
+   179	        _env_file_depth: The number of parent directories of the current working directory to
+   180	            search for the env file if it is not found there. Defaults to `0` (no search).
+   181	        _env_ignore_empty: Ignore environment variables where the value is an empty string. Default to `False`.
+   182	        _env_nested_delimiter: The nested env values delimiter. Defaults to `None`.
+   183	        _env_nested_max_split: The nested env values maximum nesting. Defaults to `None`, which means no limit.
+   184	        _env_parse_none_str: The env string value that should be parsed (e.g. "null", "void", "None", etc.)
+   185	            into `None` type(None). Defaults to `None` type(None), which means no parsing should occur.
+   186	        _env_parse_enums: Parse enum field names to values. Defaults to `None.`, which means no parsing should occur.
+   187	        _cli_prog_name: The CLI program name to display in help text. Defaults to `None` if _cli_parse_args is `None`.
+   188	            Otherwise, defaults to sys.argv[0].
+   189	        _cli_parse_args: The list of CLI arguments to parse. Defaults to None.
+   190	            If set to `True`, defaults to sys.argv[1:].
+   191	        _cli_settings_source: Override the default CLI settings source with a user defined instance. Defaults to None.
+   192	        _cli_parse_none_str: The CLI string value that should be parsed (e.g. "null", "void", "None", etc.) into
+   193	            `None` type(None). Defaults to _env_parse_none_str value if set. Otherwise, defaults to "null" if
+   194	            _cli_avoid_json is `False`, and "None" if _cli_avoid_json is `True`.
+   195	        _cli_hide_none_type: Hide `None` values in CLI help text. Defaults to `False`.
+   196	        _cli_avoid_json: Avoid complex JSON objects in CLI help text. Defaults to `False`.
+   197	        _cli_enforce_required: Enforce required fields at the CLI. Defaults to `False`.
+   198	        _cli_use_class_docs_for_groups: Use class docstrings in CLI group help text instead of field descriptions.
+   199	            Defaults to `False`.
+   200	        _cli_show_env_vars: Show resolved environment variable names in CLI help text. Defaults to `False`.
+   201	        _cli_exit_on_error: Determines whether or not the internal parser exits with error info when an error occurs.
+   202	            Defaults to `True`.
+   203	        _cli_prefix: The root parser command line arguments prefix. Defaults to "".
+   204	        _cli_flag_prefix_char: The flag prefix character to use for CLI optional arguments. Defaults to '-'.
+   205	        _cli_implicit_flags: Controls how `bool` fields are exposed as CLI flags.
+   206	
+   207	            - False (default): no implicit flags are generated; booleans must be set explicitly (e.g. --flag=true).
+   208	            - True / 'dual': optional boolean fields generate both positive and negative forms (--flag and --no-flag).
+   209	            - 'toggle': required boolean fields remain in 'dual' mode, while optional boolean fields generate a single
+   210	              flag aligned with the default value (if default=False, expose --flag; if default=True, expose --no-flag).
+   211	        _cli_ignore_unknown_args: Whether to ignore unknown CLI args and parse only known ones. Defaults to `False`.
+   212	        _cli_kebab_case: CLI args use kebab case. Defaults to `False`.
+   213	        _cli_shortcuts: Mapping of target field name to alias names. Defaults to `None`.
+   214	        _secrets_dir: The secret files directory or a sequence of directories. Defaults to `None`.
+   215	        _build_sources: Pre-initialized sources and init kwargs to use for building instantiation values.
+   216	            Defaults to `None`.
+   217	    """
+   218	
+   219	    # Note: when adding new parameters, make sure to use `object` instead of `Any` to avoid issues with the Mypy plugin
+   220	    # when used with `--disallow-any-explicit`. If `Any` needs to be used as a generic parameter for variance (e.g. in `_build_sources`),
+   221	    # make sure to update the Pydantic Mypy plugin accordingly.
+   222	    def __init__(
+   223	        __pydantic_self__,
+   224	        _case_sensitive: bool | None = None,
+   225	        _nested_model_default_partial_update: bool | None = None,
+   226	        _env_prefix: str | None = None,
+   227	        _env_prefix_target: EnvPrefixTarget | None = None,
+   228	        _env_file: DotenvType | None = ENV_FILE_SENTINEL,
+   229	        _env_file_encoding: str | None = None,
+   230	        _env_file_depth: int | None = None,
+   231	        _env_ignore_empty: bool | None = None,
+   232	        _env_nested_delimiter: str | None = None,
+   233	        _env_nested_max_split: int | None = None,
+   234	        _env_parse_none_str: str | None = None,
+   235	        _env_parse_enums: bool | None = None,
+   236	        _cli_prog_name: str | None = None,
+   237	        _cli_parse_args: bool | list[str] | tuple[str, ...] | None = None,
+   238	        _cli_settings_source: CliSettingsSource[Any] | None = None,
+   239	        _cli_parse_none_str: str | None = None,
+   240	        _cli_hide_none_type: bool | None = None,
+   241	        _cli_avoid_json: bool | None = None,
+   242	        _cli_enforce_required: bool | None = None,
+   243	        _cli_use_class_docs_for_groups: bool | None = None,
+   244	        _cli_show_env_vars: bool | None = None,
+   245	        _cli_exit_on_error: bool | None = None,
+   246	        _cli_prefix: str | None = None,
+   247	        _cli_flag_prefix_char: str | None = None,
+   248	        _cli_implicit_flags: bool | Literal['dual', 'toggle'] | None = None,
+   249	        _cli_ignore_unknown_args: bool | None = None,
+   250	        _cli_kebab_case: bool | Literal['all', 'no_enums'] | None = None,
+   251	        _cli_shortcuts: Mapping[str, str | list[str]] | None = None,
+   252	        _secrets_dir: PathType | None = None,
+   253	        _build_sources: tuple[tuple[PydanticBaseSettingsSource, ...], dict[str, Any]] | None = None,
+   254	        **values: Any,
+   255	    ) -> None:
+   256	        sources, init_kwargs = (
+   257	            _build_sources
+   258	            if _build_sources is not None
+   259	            else __pydantic_self__.__class__._settings_init_sources(
+   260	                _case_sensitive=_case_sensitive,
+   261	                _nested_model_default_partial_update=_nested_model_default_partial_update,
+   262	                _env_prefix=_env_prefix,
+   263	                _env_prefix_target=_env_prefix_target,
+   264	                _env_file=_env_file,
+   265	                _env_file_encoding=_env_file_encoding,
+   266	                _env_file_depth=_env_file_depth,
+   267	                _env_ignore_empty=_env_ignore_empty,
+   268	                _env_nested_delimiter=_env_nested_delimiter,
+   269	                _env_nested_max_split=_env_nested_max_split,
+   270	                _env_parse_none_str=_env_parse_none_str,
+   271	                _env_parse_enums=_env_parse_enums,
+   272	                _cli_prog_name=_cli_prog_name,
+   273	                _cli_parse_args=_cli_parse_args,
+   274	                _cli_settings_source=_cli_settings_source,
+   275	                _cli_parse_none_str=_cli_parse_none_str,
+   276	                _cli_hide_none_type=_cli_hide_none_type,
+   277	                _cli_avoid_json=_cli_avoid_json,
+   278	                _cli_enforce_required=_cli_enforce_required,
+   279	                _cli_use_class_docs_for_groups=_cli_use_class_docs_for_groups,
+   280	                _cli_show_env_vars=_cli_show_env_vars,
+   281	                _cli_exit_on_error=_cli_exit_on_error,
+   282	                _cli_prefix=_cli_prefix,
+   283	                _cli_flag_prefix_char=_cli_flag_prefix_char,
+   284	                _cli_implicit_flags=_cli_implicit_flags,
+   285	                _cli_ignore_unknown_args=_cli_ignore_unknown_args,
+   286	                _cli_kebab_case=_cli_kebab_case,
+   287	                _cli_shortcuts=_cli_shortcuts,
+   288	                _secrets_dir=_secrets_dir,
+   289	                _init_kwargs=values,
+   290	            )
+   291	        )
+   292	
+   293	        super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+   294	
+   295	    @classmethod
+   296	    def settings_cached(cls) -> Self:
+   297	        """Return the cached default settings instance for this settings class.
+   298	
+   299	        The instance is constructed on first use and reused afterwards. Subclasses are cached
+   300	        separately, so caching a class does not affect its parents or children.
+   301	        """
+   302	        with _settings_cache_guard:
+   303	            settings = _settings_cache.get(cls)
+   304	            if settings is not None:
+   305	                return cast(Self, settings)
+   306	            lock = _settings_cache_locks.get(cls)
+   307	            if lock is None:
+   308	                lock = _settings_cache_locks.setdefault(cls, threading.Lock())
+   309	
+   310	        # The settings are constructed without holding `_settings_cache_guard` so that sources
+   311	        # which wait on other threads, e.g. cloud secret managers, cannot deadlock the cache,
+   312	        # and so that unrelated settings classes can be loaded concurrently. The per-class lock
+   313	        # keeps a class from being built more than once.
+   314	        with lock:
+   315	            with _settings_cache_guard:
+   316	                settings = _settings_cache.get(cls)
+   317	            if settings is None:
+   318	                settings = cls()
+   319	                with _settings_cache_guard:
+   320	                    _settings_cache[cls] = settings
+   321	            return cast(Self, settings)
+   322	
+   323	    @classmethod
+   324	    def settings_clear_cache(cls) -> None:
+   325	        """Remove the cached default settings instance for this settings class, if any.
+   326	
+   327	        Only the cache entry for this exact class is removed. Subclasses keep their own cached
+   328	        instances and must be cleared individually.
+   329	
+   330	        A `settings_cached()` call already in flight may still return the instance it was
+   331	        building, so clearing does not retroactively invalidate references other threads hold.
+   332	        """
+   333	        with _settings_cache_guard:
+   334	            _settings_cache.pop(cls, Non<response clipped><NOTE>Due to the max output limit, only part of this file has been shown to you. You should retry this tool after you have searched inside the file with `grep -n` in order to find the line numbers of what you are looking for.</NOTE>
+
+17:29:17 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] **ErrorObservation**
+Missing required parameters for function 'execute_bash': {'command'}
+17:30:29 - ACTION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] FileReadAction(path='/workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py', start=0, end=-1, thought="I apologize for the oversight. Let's continue with the approach of searching for the serialization of `None`-valued enums in the `main.py` file.\n\nI'll use the `str_replace_editor` tool to search for occurrences of `None` in the file and then review them.", action=<ActionType.READ: 'read'>, security_risk=<ActionSecurityRisk.UNKNOWN: -1>, impl_source=<FileReadSource.OH_ACI: 'oh_aci'>, view_range=None)
+17:30:29 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] [Read from /workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py is successful.]
+Here's the result of running `cat -n` on /workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py:
+     1	from __future__ import annotations as _annotations
+     2	
+     3	import asyncio
+     4	import inspect
+     5	import re
+     6	import threading
+     7	import warnings
+     8	from argparse import Namespace
+     9	from collections.abc import Mapping
+    10	from types import SimpleNamespace
+    11	from typing import Any, ClassVar, Literal, Self, TextIO, TypeVar, cast
+    12	from weakref import WeakKeyDictionary
+    13	
+    14	from pydantic import AliasChoices, AliasPath, ConfigDict
+    15	from pydantic._internal._config import config_keys
+    16	from pydantic._internal._utils import is_model_class
+    17	from pydantic.dataclasses import is_pydantic_dataclass
+    18	from pydantic.fields import FieldInfo
+    19	from pydantic.main import BaseModel
+    20	
+    21	from .exceptions import SettingsError
+    22	from .sources import (
+    23	    ENV_FILE_SENTINEL,
+    24	    CliSettingsSource,
+    25	    ConfigFileSourceType,
+    26	    DefaultSettingsSource,
+    27	    DotenvFiltering,
+    28	    DotEnvSettingsSource,
+    29	    DotenvType,
+    30	    EnvPrefixTarget,
+    31	    EnvSettingsSource,
+    32	    InitSettingsSource,
+    33	    JsonConfigSettingsSource,
+    34	    NestedSecretsSettingsSource,
+    35	    PathType,
+    36	    PydanticBaseSettingsSource,
+    37	    PydanticModel,
+    38	    PyprojectTomlConfigSettingsSource,
+    39	    SecretsSettingsSource,
+    40	    TomlConfigSettingsSource,
+    41	    YamlConfigSettingsSource,
+    42	    get_subcommand,
+    43	)
+    44	from .sources.base import _unwrap_optional_annotation
+    45	from .sources.utils import (
+    46	    InitState,
+    47	    _get_alias_names,
+    48	    _get_model_config,
+    49	    _resolve_setting,
+    50	    _validate_by_alias_enabled,
+    51	    _validate_by_name_enabled,
+    52	    _warn_if_field_info_incomplete,
+    53	)
+    54	from .utils import _debug_logging_enabled, deep_update, logger
+    55	
+    56	T = TypeVar('T')
+    57	
+    58	_settings_cache: WeakKeyDictionary[type[BaseSettings], BaseSettings] = WeakKeyDictionary()
+    59	_settings_cache_locks: WeakKeyDictionary[type[BaseSettings], threading.Lock] = WeakKeyDictionary()
+    60	_settings_cache_guard = threading.Lock()
+    61	
+    62	
+    63	class SettingsConfigDict(ConfigDict, total=False):
+    64	    case_sensitive: bool
+    65	    nested_model_default_partial_update: bool | None
+    66	    env_prefix: str
+    67	    env_prefix_target: EnvPrefixTarget
+    68	    env_file: DotenvType | None
+    69	    env_file_encoding: str | None
+    70	    dotenv_filtering: DotenvFiltering | None
+    71	    env_ignore_empty: bool
+    72	    env_nested_delimiter: str | None
+    73	    env_nested_max_split: int | None
+    74	    env_parse_none_str: str | None
+    75	    env_parse_enums: bool | None
+    76	    cli_prog_name: str | None
+    77	    cli_parse_args: bool | list[str] | tuple[str, ...] | None
+    78	    cli_parse_none_str: str | None
+    79	    cli_hide_none_type: bool
+    80	    cli_avoid_json: bool
+    81	    cli_enforce_required: bool
+    82	    cli_use_class_docs_for_groups: bool
+    83	    cli_show_env_vars: bool
+    84	    cli_exit_on_error: bool
+    85	    cli_prefix: str
+    86	    cli_flag_prefix_char: str
+    87	    cli_implicit_flags: bool | Literal['dual', 'toggle'] | None
+    88	    cli_ignore_unknown_args: bool | None
+    89	    cli_kebab_case: bool | Literal['all', 'no_enums'] | None
+    90	    cli_shortcuts: Mapping[str, str | list[str]] | None
+    91	    secrets_dir: PathType | None
+    92	    secrets_dir_missing: Literal['ok', 'warn', 'error'] | None
+    93	    secrets_dir_max_size: int | None
+    94	    secrets_case_sensitive: bool | None
+    95	    secrets_prefix: str | None
+    96	    secrets_nested_delimiter: str | None
+    97	    secrets_nested_subdir: bool | None
+    98	    json_file: ConfigFileSourceType | None
+    99	    json_file_encoding: str | None
+   100	    yaml_file: ConfigFileSourceType | None
+   101	    yaml_file_encoding: str | None
+   102	    yaml_config_section: str | None
+   103	    """
+   104	    Specifies the section in a YAML file from which to load the settings.
+   105	    Supports dot-notation for nested paths (e.g., 'config.app.settings').
+   106	    If provided, the settings will be loaded from the specified section.
+   107	    This is useful when the YAML file contains multiple configuration sections
+   108	    and you only want to load a specific subset into your settings model.
+   109	    """
+   110	
+   111	    env_file_depth: int
+   112	    """
+   113	    Number of levels **up** from the current working directory to attempt to find the env file.
+   114	
+   115	    This is only used when the env file is not found in the current working directory.
+   116	    """
+   117	
+   118	    pyproject_toml_depth: int
+   119	    """
+   120	    Number of levels **up** from the current working directory to attempt to find a pyproject.toml
+   121	    file.
+   122	
+   123	    This is only used when a pyproject.toml file is not found in the current working directory.
+   124	    """
+   125	
+   126	    pyproject_toml_table_header: tuple[str, ...]
+   127	    """
+   128	    Header of the TOML table within a pyproject.toml file to use when filling variables.
+   129	    This is supplied as a `tuple[str, ...]` instead of a `str` to accommodate for headers
+   130	    containing a `.`.
+   131	
+   132	    For example, `toml_table_header = ("tool", "my.tool", "foo")` can be used to fill variable
+   133	    values from a table with header `[tool."my.tool".foo]`.
+   134	
+   135	    To use the root table, exclude this config setting or provide an empty tuple.
+   136	    """
+   137	
+   138	    toml_file: ConfigFileSourceType | None
+   139	
+   140	    toml_table_header: tuple[str, ...]
+   141	    """
+   142	    Header of the TOML table in a TOML file to use when filling variables.
+   143	    Similar to `pyproject_toml_table_header`, but for generic TOML file handling.
+   144	
+   145	    Default is to use the root table, i.e. no table header.
+   146	    """
+   147	    enable_decoding: bool
+   148	
+   149	
+   150	# Extend `config_keys` by pydantic settings config keys to
+   151	# support setting config through class kwargs.
+   152	# Pydantic uses `config_keys` in `pydantic._internal._config.ConfigWrapper.for_model`
+   153	# to extract config keys from model kwargs, So, by adding pydantic settings keys to
+   154	# `config_keys`, they will be considered as valid config keys and will be collected
+   155	# by Pydantic.
+   156	config_keys |= set(SettingsConfigDict.__annotations__.keys())
+   157	
+   158	
+   159	class BaseSettings(BaseModel):
+   160	    """
+   161	    Base class for settings, allowing values to be overridden by environment variables.
+   162	
+   163	    This is useful in production for secrets you do not wish to save in code, it plays nicely with docker(-compose),
+   164	    Heroku and any 12 factor app design.
+   165	
+   166	    All the below attributes can be set via `model_config`.
+   167	
+   168	    Args:
+   169	        _case_sensitive: Whether environment and CLI variable names should be read with case-sensitivity.
+   170	            Defaults to `None`.
+   171	        _nested_model_default_partial_update: Whether to allow partial updates on nested model default object fields.
+   172	            Defaults to `False`.
+   173	        _env_prefix: Prefix for all environment variables. Defaults to `None`.
+   174	        _env_prefix_target: Targets to which `_env_prefix` is applied. Default: `variable`.
+   175	        _env_file: The env file(s) to load settings values from. Defaults to `Path('')`, which
+   176	            means that the value from `model_config['env_file']` should be used. You can also pass
+   177	            `None` to indicate that environment variables should not be loaded from an env file.
+   178	        _env_file_encoding: The env file encoding, e.g. `'latin-1'`. Defaults to `None`.
+   179	        _env_file_depth: The number of parent directories of the current working directory to
+   180	            search for the env file if it is not found there. Defaults to `0` (no search).
+   181	        _env_ignore_empty: Ignore environment variables where the value is an empty string. Default to `False`.
+   182	        _env_nested_delimiter: The nested env values delimiter. Defaults to `None`.
+   183	        _env_nested_max_split: The nested env values maximum nesting. Defaults to `None`, which means no limit.
+   184	        _env_parse_none_str: The env string value that should be parsed (e.g. "null", "void", "None", etc.)
+   185	            into `None` type(None). Defaults to `None` type(None), which means no parsing should occur.
+   186	        _env_parse_enums: Parse enum field names to values. Defaults to `None.`, which means no parsing should occur.
+   187	        _cli_prog_name: The CLI program name to display in help text. Defaults to `None` if _cli_parse_args is `None`.
+   188	            Otherwise, defaults to sys.argv[0].
+   189	        _cli_parse_args: The list of CLI arguments to parse. Defaults to None.
+   190	            If set to `True`, defaults to sys.argv[1:].
+   191	        _cli_settings_source: Override the default CLI settings source with a user defined instance. Defaults to None.
+   192	        _cli_parse_none_str: The CLI string value that should be parsed (e.g. "null", "void", "None", etc.) into
+   193	            `None` type(None). Defaults to _env_parse_none_str value if set. Otherwise, defaults to "null" if
+   194	            _cli_avoid_json is `False`, and "None" if _cli_avoid_json is `True`.
+   195	        _cli_hide_none_type: Hide `None` values in CLI help text. Defaults to `False`.
+   196	        _cli_avoid_json: Avoid complex JSON objects in CLI help text. Defaults to `False`.
+   197	        _cli_enforce_required: Enforce required fields at the CLI. Defaults to `False`.
+   198	        _cli_use_class_docs_for_groups: Use class docstrings in CLI group help text instead of field descriptions.
+   199	            Defaults to `False`.
+   200	        _cli_show_env_vars: Show resolved environment variable names in CLI help text. Defaults to `False`.
+   201	        _cli_exit_on_error: Determines whether or not the internal parser exits with error info when an error occurs.
+   202	            Defaults to `True`.
+   203	        _cli_prefix: The root parser command line arguments prefix. Defaults to "".
+   204	        _cli_flag_prefix_char: The flag prefix character to use for CLI optional arguments. Defaults to '-'.
+   205	        _cli_implicit_flags: Controls how `bool` fields are exposed as CLI flags.
+   206	
+   207	            - False (default): no implicit flags are generated; booleans must be set explicitly (e.g. --flag=true).
+   208	            - True / 'dual': optional boolean fields generate both positive and negative forms (--flag and --no-flag).
+   209	            - 'toggle': required boolean fields remain in 'dual' mode, while optional boolean fields generate a single
+   210	              flag aligned with the default value (if default=False, expose --flag; if default=True, expose --no-flag).
+   211	        _cli_ignore_unknown_args: Whether to ignore unknown CLI args and parse only known ones. Defaults to `False`.
+   212	        _cli_kebab_case: CLI args use kebab case. Defaults to `False`.
+   213	        _cli_shortcuts: Mapping of target field name to alias names. Defaults to `None`.
+   214	        _secrets_dir: The secret files directory or a sequence of directories. Defaults to `None`.
+   215	        _build_sources: Pre-initialized sources and init kwargs to use for building instantiation values.
+   216	            Defaults to `None`.
+   217	    """
+   218	
+   219	    # Note: when adding new parameters, make sure to use `object` instead of `Any` to avoid issues with the Mypy plugin
+   220	    # when used with `--disallow-any-explicit`. If `Any` needs to be used as a generic parameter for variance (e.g. in `_build_sources`),
+   221	    # make sure to update the Pydantic Mypy plugin accordingly.
+   222	    def __init__(
+   223	        __pydantic_self__,
+   224	        _case_sensitive: bool | None = None,
+   225	        _nested_model_default_partial_update: bool | None = None,
+   226	        _env_prefix: str | None = None,
+   227	        _env_prefix_target: EnvPrefixTarget | None = None,
+   228	        _env_file: DotenvType | None = ENV_FILE_SENTINEL,
+   229	        _env_file_encoding: str | None = None,
+   230	        _env_file_depth: int | None = None,
+   231	        _env_ignore_empty: bool | None = None,
+   232	        _env_nested_delimiter: str | None = None,
+   233	        _env_nested_max_split: int | None = None,
+   234	        _env_parse_none_str: str | None = None,
+   235	        _env_parse_enums: bool | None = None,
+   236	        _cli_prog_name: str | None = None,
+   237	        _cli_parse_args: bool | list[str] | tuple[str, ...] | None = None,
+   238	        _cli_settings_source: CliSettingsSource[Any] | None = None,
+   239	        _cli_parse_none_str: str | None = None,
+   240	        _cli_hide_none_type: bool | None = None,
+   241	        _cli_avoid_json: bool | None = None,
+   242	        _cli_enforce_required: bool | None = None,
+   243	        _cli_use_class_docs_for_groups: bool | None = None,
+   244	        _cli_show_env_vars: bool | None = None,
+   245	        _cli_exit_on_error: bool | None = None,
+   246	        _cli_prefix: str | None = None,
+   247	        _cli_flag_prefix_char: str | None = None,
+   248	        _cli_implicit_flags: bool | Literal['dual', 'toggle'] | None = None,
+   249	        _cli_ignore_unknown_args: bool | None = None,
+   250	        _cli_kebab_case: bool | Literal['all', 'no_enums'] | None = None,
+   251	        _cli_shortcuts: Mapping[str, str | list[str]] | None = None,
+   252	        _secrets_dir: PathType | None = None,
+   253	        _build_sources: tuple[tuple[PydanticBaseSettingsSource, ...], dict[str, Any]] | None = None,
+   254	        **values: Any,
+   255	    ) -> None:
+   256	        sources, init_kwargs = (
+   257	            _build_sources
+   258	            if _build_sources is not None
+   259	            else __pydantic_self__.__class__._settings_init_sources(
+   260	                _case_sensitive=_case_sensitive,
+   261	                _nested_model_default_partial_update=_nested_model_default_partial_update,
+   262	                _env_prefix=_env_prefix,
+   263	                _env_prefix_target=_env_prefix_target,
+   264	                _env_file=_env_file,
+   265	                _env_file_encoding=_env_file_encoding,
+   266	                _env_file_depth=_env_file_depth,
+   267	                _env_ignore_empty=_env_ignore_empty,
+   268	                _env_nested_delimiter=_env_nested_delimiter,
+   269	                _env_nested_max_split=_env_nested_max_split,
+   270	                _env_parse_none_str=_env_parse_none_str,
+   271	                _env_parse_enums=_env_parse_enums,
+   272	                _cli_prog_name=_cli_prog_name,
+   273	                _cli_parse_args=_cli_parse_args,
+   274	                _cli_settings_source=_cli_settings_source,
+   275	                _cli_parse_none_str=_cli_parse_none_str,
+   276	                _cli_hide_none_type=_cli_hide_none_type,
+   277	                _cli_avoid_json=_cli_avoid_json,
+   278	                _cli_enforce_required=_cli_enforce_required,
+   279	                _cli_use_class_docs_for_groups=_cli_use_class_docs_for_groups,
+   280	                _cli_show_env_vars=_cli_show_env_vars,
+   281	                _cli_exit_on_error=_cli_exit_on_error,
+   282	                _cli_prefix=_cli_prefix,
+   283	                _cli_flag_prefix_char=_cli_flag_prefix_char,
+   284	                _cli_implicit_flags=_cli_implicit_flags,
+   285	                _cli_ignore_unknown_args=_cli_ignore_unknown_args,
+   286	                _cli_kebab_case=_cli_kebab_case,
+   287	                _cli_shortcuts=_cli_shortcuts,
+   288	                _secrets_dir=_secrets_dir,
+   289	                _init_kwargs=values,
+   290	            )
+   291	        )
+   292	
+   293	        super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+   294	
+   295	    @classmethod
+   296	    def settings_cached(cls) -> Self:
+   297	        """Return the cached default settings instance for this settings class.
+   298	
+   299	        The instance is constructed on first use and reused afterwards. Subclasses are cached
+   300	        separately, so caching a class does not affect its parents or children.
+   301	        """
+   302	        with _settings_cache_guard:
+   303	            settings = _settings_cache.get(cls)
+   304	            if settings is not None:
+   305	                return cast(Self, settings)
+   306	            lock = _settings_cache_locks.get(cls)
+   307	            if lock is None:
+   308	                lock = _settings_cache_locks.setdefault(cls, threading.Lock())
+   309	
+   310	        # The settings are constructed without holding `_settings_cache_guard` so that sources
+   311	        # which wait on other threads, e.g. cloud secret managers, cannot deadlock the cache,
+   312	        # and so that unrelated settings classes can be loaded concurrently. The per-class lock
+   313	        # keeps a class from being built more than once.
+   314	        with lock:
+   315	            with _settings_cache_guard:
+   316	                settings = _settings_cache.get(cls)
+   317	            if settings is None:
+   318	                settings = cls()
+   319	                with _settings_cache_guard:
+   320	                    _settings_cache[cls] = settings
+   321	            return cast(Self, settings)
+   322	
+   323	    @classmethod
+   324	    def settings_clear_cache(cls) -> None:
+   325	        """Remove the cached default settings instance for this settings class, if any.
+   326	
+   327	        Only the cache entry for this exact class is removed. Subclasses keep their own cached
+   328	        instances and must be cleared individually.
+   329	
+   330	        A `settings_cached()` call already in flight may still return the instance it was
+   331	        building, so clearing does not retroactively invalidate references other threads hold.
+   332	        """
+   333	        with _settings_cache_guard:
+   334	            _settings_cache.pop(cls, Non<response clipped><NOTE>Due to the max output limit, only part of this file has been shown to you. You should retry this tool after you have searched inside the file with `grep -n` in order to find the line numbers of what you are looking for.</NOTE>
+
+17:31:39 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] **ErrorObservation**
+Missing required parameters for function 'execute_bash': {'command'}
+17:32:40 - ACTION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] FileReadAction(path='/workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py', start=0, end=-1, thought="It seems there was an issue with the previous command. Let's try again to search for occurrences of `None` in the `main.py` file using the `str_replace_editor` tool.", action=<ActionType.READ: 'read'>, security_risk=<ActionSecurityRisk.UNKNOWN: -1>, impl_source=<FileReadSource.OH_ACI: 'oh_aci'>, view_range=None)
+17:32:40 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] [Read from /workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py is successful.]
+Here's the result of running `cat -n` on /workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py:
+     1	from __future__ import annotations as _annotations
+     2	
+     3	import asyncio
+     4	import inspect
+     5	import re
+     6	import threading
+     7	import warnings
+     8	from argparse import Namespace
+     9	from collections.abc import Mapping
+    10	from types import SimpleNamespace
+    11	from typing import Any, ClassVar, Literal, Self, TextIO, TypeVar, cast
+    12	from weakref import WeakKeyDictionary
+    13	
+    14	from pydantic import AliasChoices, AliasPath, ConfigDict
+    15	from pydantic._internal._config import config_keys
+    16	from pydantic._internal._utils import is_model_class
+    17	from pydantic.dataclasses import is_pydantic_dataclass
+    18	from pydantic.fields import FieldInfo
+    19	from pydantic.main import BaseModel
+    20	
+    21	from .exceptions import SettingsError
+    22	from .sources import (
+    23	    ENV_FILE_SENTINEL,
+    24	    CliSettingsSource,
+    25	    ConfigFileSourceType,
+    26	    DefaultSettingsSource,
+    27	    DotenvFiltering,
+    28	    DotEnvSettingsSource,
+    29	    DotenvType,
+    30	    EnvPrefixTarget,
+    31	    EnvSettingsSource,
+    32	    InitSettingsSource,
+    33	    JsonConfigSettingsSource,
+    34	    NestedSecretsSettingsSource,
+    35	    PathType,
+    36	    PydanticBaseSettingsSource,
+    37	    PydanticModel,
+    38	    PyprojectTomlConfigSettingsSource,
+    39	    SecretsSettingsSource,
+    40	    TomlConfigSettingsSource,
+    41	    YamlConfigSettingsSource,
+    42	    get_subcommand,
+    43	)
+    44	from .sources.base import _unwrap_optional_annotation
+    45	from .sources.utils import (
+    46	    InitState,
+    47	    _get_alias_names,
+    48	    _get_model_config,
+    49	    _resolve_setting,
+    50	    _validate_by_alias_enabled,
+    51	    _validate_by_name_enabled,
+    52	    _warn_if_field_info_incomplete,
+    53	)
+    54	from .utils import _debug_logging_enabled, deep_update, logger
+    55	
+    56	T = TypeVar('T')
+    57	
+    58	_settings_cache: WeakKeyDictionary[type[BaseSettings], BaseSettings] = WeakKeyDictionary()
+    59	_settings_cache_locks: WeakKeyDictionary[type[BaseSettings], threading.Lock] = WeakKeyDictionary()
+    60	_settings_cache_guard = threading.Lock()
+    61	
+    62	
+    63	class SettingsConfigDict(ConfigDict, total=False):
+    64	    case_sensitive: bool
+    65	    nested_model_default_partial_update: bool | None
+    66	    env_prefix: str
+    67	    env_prefix_target: EnvPrefixTarget
+    68	    env_file: DotenvType | None
+    69	    env_file_encoding: str | None
+    70	    dotenv_filtering: DotenvFiltering | None
+    71	    env_ignore_empty: bool
+    72	    env_nested_delimiter: str | None
+    73	    env_nested_max_split: int | None
+    74	    env_parse_none_str: str | None
+    75	    env_parse_enums: bool | None
+    76	    cli_prog_name: str | None
+    77	    cli_parse_args: bool | list[str] | tuple[str, ...] | None
+    78	    cli_parse_none_str: str | None
+    79	    cli_hide_none_type: bool
+    80	    cli_avoid_json: bool
+    81	    cli_enforce_required: bool
+    82	    cli_use_class_docs_for_groups: bool
+    83	    cli_show_env_vars: bool
+    84	    cli_exit_on_error: bool
+    85	    cli_prefix: str
+    86	    cli_flag_prefix_char: str
+    87	    cli_implicit_flags: bool | Literal['dual', 'toggle'] | None
+    88	    cli_ignore_unknown_args: bool | None
+    89	    cli_kebab_case: bool | Literal['all', 'no_enums'] | None
+    90	    cli_shortcuts: Mapping[str, str | list[str]] | None
+    91	    secrets_dir: PathType | None
+    92	    secrets_dir_missing: Literal['ok', 'warn', 'error'] | None
+    93	    secrets_dir_max_size: int | None
+    94	    secrets_case_sensitive: bool | None
+    95	    secrets_prefix: str | None
+    96	    secrets_nested_delimiter: str | None
+    97	    secrets_nested_subdir: bool | None
+    98	    json_file: ConfigFileSourceType | None
+    99	    json_file_encoding: str | None
+   100	    yaml_file: ConfigFileSourceType | None
+   101	    yaml_file_encoding: str | None
+   102	    yaml_config_section: str | None
+   103	    """
+   104	    Specifies the section in a YAML file from which to load the settings.
+   105	    Supports dot-notation for nested paths (e.g., 'config.app.settings').
+   106	    If provided, the settings will be loaded from the specified section.
+   107	    This is useful when the YAML file contains multiple configuration sections
+   108	    and you only want to load a specific subset into your settings model.
+   109	    """
+   110	
+   111	    env_file_depth: int
+   112	    """
+   113	    Number of levels **up** from the current working directory to attempt to find the env file.
+   114	
+   115	    This is only used when the env file is not found in the current working directory.
+   116	    """
+   117	
+   118	    pyproject_toml_depth: int
+   119	    """
+   120	    Number of levels **up** from the current working directory to attempt to find a pyproject.toml
+   121	    file.
+   122	
+   123	    This is only used when a pyproject.toml file is not found in the current working directory.
+   124	    """
+   125	
+   126	    pyproject_toml_table_header: tuple[str, ...]
+   127	    """
+   128	    Header of the TOML table within a pyproject.toml file to use when filling variables.
+   129	    This is supplied as a `tuple[str, ...]` instead of a `str` to accommodate for headers
+   130	    containing a `.`.
+   131	
+   132	    For example, `toml_table_header = ("tool", "my.tool", "foo")` can be used to fill variable
+   133	    values from a table with header `[tool."my.tool".foo]`.
+   134	
+   135	    To use the root table, exclude this config setting or provide an empty tuple.
+   136	    """
+   137	
+   138	    toml_file: ConfigFileSourceType | None
+   139	
+   140	    toml_table_header: tuple[str, ...]
+   141	    """
+   142	    Header of the TOML table in a TOML file to use when filling variables.
+   143	    Similar to `pyproject_toml_table_header`, but for generic TOML file handling.
+   144	
+   145	    Default is to use the root table, i.e. no table header.
+   146	    """
+   147	    enable_decoding: bool
+   148	
+   149	
+   150	# Extend `config_keys` by pydantic settings config keys to
+   151	# support setting config through class kwargs.
+   152	# Pydantic uses `config_keys` in `pydantic._internal._config.ConfigWrapper.for_model`
+   153	# to extract config keys from model kwargs, So, by adding pydantic settings keys to
+   154	# `config_keys`, they will be considered as valid config keys and will be collected
+   155	# by Pydantic.
+   156	config_keys |= set(SettingsConfigDict.__annotations__.keys())
+   157	
+   158	
+   159	class BaseSettings(BaseModel):
+   160	    """
+   161	    Base class for settings, allowing values to be overridden by environment variables.
+   162	
+   163	    This is useful in production for secrets you do not wish to save in code, it plays nicely with docker(-compose),
+   164	    Heroku and any 12 factor app design.
+   165	
+   166	    All the below attributes can be set via `model_config`.
+   167	
+   168	    Args:
+   169	        _case_sensitive: Whether environment and CLI variable names should be read with case-sensitivity.
+   170	            Defaults to `None`.
+   171	        _nested_model_default_partial_update: Whether to allow partial updates on nested model default object fields.
+   172	            Defaults to `False`.
+   173	        _env_prefix: Prefix for all environment variables. Defaults to `None`.
+   174	        _env_prefix_target: Targets to which `_env_prefix` is applied. Default: `variable`.
+   175	        _env_file: The env file(s) to load settings values from. Defaults to `Path('')`, which
+   176	            means that the value from `model_config['env_file']` should be used. You can also pass
+   177	            `None` to indicate that environment variables should not be loaded from an env file.
+   178	        _env_file_encoding: The env file encoding, e.g. `'latin-1'`. Defaults to `None`.
+   179	        _env_file_depth: The number of parent directories of the current working directory to
+   180	            search for the env file if it is not found there. Defaults to `0` (no search).
+   181	        _env_ignore_empty: Ignore environment variables where the value is an empty string. Default to `False`.
+   182	        _env_nested_delimiter: The nested env values delimiter. Defaults to `None`.
+   183	        _env_nested_max_split: The nested env values maximum nesting. Defaults to `None`, which means no limit.
+   184	        _env_parse_none_str: The env string value that should be parsed (e.g. "null", "void", "None", etc.)
+   185	            into `None` type(None). Defaults to `None` type(None), which means no parsing should occur.
+   186	        _env_parse_enums: Parse enum field names to values. Defaults to `None.`, which means no parsing should occur.
+   187	        _cli_prog_name: The CLI program name to display in help text. Defaults to `None` if _cli_parse_args is `None`.
+   188	            Otherwise, defaults to sys.argv[0].
+   189	        _cli_parse_args: The list of CLI arguments to parse. Defaults to None.
+   190	            If set to `True`, defaults to sys.argv[1:].
+   191	        _cli_settings_source: Override the default CLI settings source with a user defined instance. Defaults to None.
+   192	        _cli_parse_none_str: The CLI string value that should be parsed (e.g. "null", "void", "None", etc.) into
+   193	            `None` type(None). Defaults to _env_parse_none_str value if set. Otherwise, defaults to "null" if
+   194	            _cli_avoid_json is `False`, and "None" if _cli_avoid_json is `True`.
+   195	        _cli_hide_none_type: Hide `None` values in CLI help text. Defaults to `False`.
+   196	        _cli_avoid_json: Avoid complex JSON objects in CLI help text. Defaults to `False`.
+   197	        _cli_enforce_required: Enforce required fields at the CLI. Defaults to `False`.
+   198	        _cli_use_class_docs_for_groups: Use class docstrings in CLI group help text instead of field descriptions.
+   199	            Defaults to `False`.
+   200	        _cli_show_env_vars: Show resolved environment variable names in CLI help text. Defaults to `False`.
+   201	        _cli_exit_on_error: Determines whether or not the internal parser exits with error info when an error occurs.
+   202	            Defaults to `True`.
+   203	        _cli_prefix: The root parser command line arguments prefix. Defaults to "".
+   204	        _cli_flag_prefix_char: The flag prefix character to use for CLI optional arguments. Defaults to '-'.
+   205	        _cli_implicit_flags: Controls how `bool` fields are exposed as CLI flags.
+   206	
+   207	            - False (default): no implicit flags are generated; booleans must be set explicitly (e.g. --flag=true).
+   208	            - True / 'dual': optional boolean fields generate both positive and negative forms (--flag and --no-flag).
+   209	            - 'toggle': required boolean fields remain in 'dual' mode, while optional boolean fields generate a single
+   210	              flag aligned with the default value (if default=False, expose --flag; if default=True, expose --no-flag).
+   211	        _cli_ignore_unknown_args: Whether to ignore unknown CLI args and parse only known ones. Defaults to `False`.
+   212	        _cli_kebab_case: CLI args use kebab case. Defaults to `False`.
+   213	        _cli_shortcuts: Mapping of target field name to alias names. Defaults to `None`.
+   214	        _secrets_dir: The secret files directory or a sequence of directories. Defaults to `None`.
+   215	        _build_sources: Pre-initialized sources and init kwargs to use for building instantiation values.
+   216	            Defaults to `None`.
+   217	    """
+   218	
+   219	    # Note: when adding new parameters, make sure to use `object` instead of `Any` to avoid issues with the Mypy plugin
+   220	    # when used with `--disallow-any-explicit`. If `Any` needs to be used as a generic parameter for variance (e.g. in `_build_sources`),
+   221	    # make sure to update the Pydantic Mypy plugin accordingly.
+   222	    def __init__(
+   223	        __pydantic_self__,
+   224	        _case_sensitive: bool | None = None,
+   225	        _nested_model_default_partial_update: bool | None = None,
+   226	        _env_prefix: str | None = None,
+   227	        _env_prefix_target: EnvPrefixTarget | None = None,
+   228	        _env_file: DotenvType | None = ENV_FILE_SENTINEL,
+   229	        _env_file_encoding: str | None = None,
+   230	        _env_file_depth: int | None = None,
+   231	        _env_ignore_empty: bool | None = None,
+   232	        _env_nested_delimiter: str | None = None,
+   233	        _env_nested_max_split: int | None = None,
+   234	        _env_parse_none_str: str | None = None,
+   235	        _env_parse_enums: bool | None = None,
+   236	        _cli_prog_name: str | None = None,
+   237	        _cli_parse_args: bool | list[str] | tuple[str, ...] | None = None,
+   238	        _cli_settings_source: CliSettingsSource[Any] | None = None,
+   239	        _cli_parse_none_str: str | None = None,
+   240	        _cli_hide_none_type: bool | None = None,
+   241	        _cli_avoid_json: bool | None = None,
+   242	        _cli_enforce_required: bool | None = None,
+   243	        _cli_use_class_docs_for_groups: bool | None = None,
+   244	        _cli_show_env_vars: bool | None = None,
+   245	        _cli_exit_on_error: bool | None = None,
+   246	        _cli_prefix: str | None = None,
+   247	        _cli_flag_prefix_char: str | None = None,
+   248	        _cli_implicit_flags: bool | Literal['dual', 'toggle'] | None = None,
+   249	        _cli_ignore_unknown_args: bool | None = None,
+   250	        _cli_kebab_case: bool | Literal['all', 'no_enums'] | None = None,
+   251	        _cli_shortcuts: Mapping[str, str | list[str]] | None = None,
+   252	        _secrets_dir: PathType | None = None,
+   253	        _build_sources: tuple[tuple[PydanticBaseSettingsSource, ...], dict[str, Any]] | None = None,
+   254	        **values: Any,
+   255	    ) -> None:
+   256	        sources, init_kwargs = (
+   257	            _build_sources
+   258	            if _build_sources is not None
+   259	            else __pydantic_self__.__class__._settings_init_sources(
+   260	                _case_sensitive=_case_sensitive,
+   261	                _nested_model_default_partial_update=_nested_model_default_partial_update,
+   262	                _env_prefix=_env_prefix,
+   263	                _env_prefix_target=_env_prefix_target,
+   264	                _env_file=_env_file,
+   265	                _env_file_encoding=_env_file_encoding,
+   266	                _env_file_depth=_env_file_depth,
+   267	                _env_ignore_empty=_env_ignore_empty,
+   268	                _env_nested_delimiter=_env_nested_delimiter,
+   269	                _env_nested_max_split=_env_nested_max_split,
+   270	                _env_parse_none_str=_env_parse_none_str,
+   271	                _env_parse_enums=_env_parse_enums,
+   272	                _cli_prog_name=_cli_prog_name,
+   273	                _cli_parse_args=_cli_parse_args,
+   274	                _cli_settings_source=_cli_settings_source,
+   275	                _cli_parse_none_str=_cli_parse_none_str,
+   276	                _cli_hide_none_type=_cli_hide_none_type,
+   277	                _cli_avoid_json=_cli_avoid_json,
+   278	                _cli_enforce_required=_cli_enforce_required,
+   279	                _cli_use_class_docs_for_groups=_cli_use_class_docs_for_groups,
+   280	                _cli_show_env_vars=_cli_show_env_vars,
+   281	                _cli_exit_on_error=_cli_exit_on_error,
+   282	                _cli_prefix=_cli_prefix,
+   283	                _cli_flag_prefix_char=_cli_flag_prefix_char,
+   284	                _cli_implicit_flags=_cli_implicit_flags,
+   285	                _cli_ignore_unknown_args=_cli_ignore_unknown_args,
+   286	                _cli_kebab_case=_cli_kebab_case,
+   287	                _cli_shortcuts=_cli_shortcuts,
+   288	                _secrets_dir=_secrets_dir,
+   289	                _init_kwargs=values,
+   290	            )
+   291	        )
+   292	
+   293	        super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+   294	
+   295	    @classmethod
+   296	    def settings_cached(cls) -> Self:
+   297	        """Return the cached default settings instance for this settings class.
+   298	
+   299	        The instance is constructed on first use and reused afterwards. Subclasses are cached
+   300	        separately, so caching a class does not affect its parents or children.
+   301	        """
+   302	        with _settings_cache_guard:
+   303	            settings = _settings_cache.get(cls)
+   304	            if settings is not None:
+   305	                return cast(Self, settings)
+   306	            lock = _settings_cache_locks.get(cls)
+   307	            if lock is None:
+   308	                lock = _settings_cache_locks.setdefault(cls, threading.Lock())
+   309	
+   310	        # The settings are constructed without holding `_settings_cache_guard` so that sources
+   311	        # which wait on other threads, e.g. cloud secret managers, cannot deadlock the cache,
+   312	        # and so that unrelated settings classes can be loaded concurrently. The per-class lock
+   313	        # keeps a class from being built more than once.
+   314	        with lock:
+   315	            with _settings_cache_guard:
+   316	                settings = _settings_cache.get(cls)
+   317	            if settings is None:
+   318	                settings = cls()
+   319	                with _settings_cache_guard:
+   320	                    _settings_cache[cls] = settings
+   321	            return cast(Self, settings)
+   322	
+   323	    @classmethod
+   324	    def settings_clear_cache(cls) -> None:
+   325	        """Remove the cached default settings instance for this settings class, if any.
+   326	
+   327	        Only the cache entry for this exact class is removed. Subclasses keep their own cached
+   328	        instances and must be cleared individually.
+   329	
+   330	        A `settings_cached()` call already in flight may still return the instance it was
+   331	        building, so clearing does not retroactively invalidate references other threads hold.
+   332	        """
+   333	        with _settings_cache_guard:
+   334	            _settings_cache.pop(cls, Non<response clipped><NOTE>Due to the max output limit, only part of this file has been shown to you. You should retry this tool after you have searched inside the file with `grep -n` in order to find the line numbers of what you are looking for.</NOTE>
+
+17:34:02 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] **ErrorObservation**
+Missing required parameters for function 'execute_bash': {'command'}
+17:35:02 - ACTION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] FileReadAction(path='/workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py', start=0, end=-1, thought="It seems there was an issue with the previous command. Let's try again to search for occurrences of `None` in the `main.py` file using the `str_replace_editor` tool.", action=<ActionType.READ: 'read'>, security_risk=<ActionSecurityRisk.UNKNOWN: -1>, impl_source=<FileReadSource.OH_ACI: 'oh_aci'>, view_range=None)
+17:35:02 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] [Read from /workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py is successful.]
+Here's the result of running `cat -n` on /workspace/pydantic__pydantic-settings-1128/pydantic_settings/main.py:
+     1	from __future__ import annotations as _annotations
+     2	
+     3	import asyncio
+     4	import inspect
+     5	import re
+     6	import threading
+     7	import warnings
+     8	from argparse import Namespace
+     9	from collections.abc import Mapping
+    10	from types import SimpleNamespace
+    11	from typing import Any, ClassVar, Literal, Self, TextIO, TypeVar, cast
+    12	from weakref import WeakKeyDictionary
+    13	
+    14	from pydantic import AliasChoices, AliasPath, ConfigDict
+    15	from pydantic._internal._config import config_keys
+    16	from pydantic._internal._utils import is_model_class
+    17	from pydantic.dataclasses import is_pydantic_dataclass
+    18	from pydantic.fields import FieldInfo
+    19	from pydantic.main import BaseModel
+    20	
+    21	from .exceptions import SettingsError
+    22	from .sources import (
+    23	    ENV_FILE_SENTINEL,
+    24	    CliSettingsSource,
+    25	    ConfigFileSourceType,
+    26	    DefaultSettingsSource,
+    27	    DotenvFiltering,
+    28	    DotEnvSettingsSource,
+    29	    DotenvType,
+    30	    EnvPrefixTarget,
+    31	    EnvSettingsSource,
+    32	    InitSettingsSource,
+    33	    JsonConfigSettingsSource,
+    34	    NestedSecretsSettingsSource,
+    35	    PathType,
+    36	    PydanticBaseSettingsSource,
+    37	    PydanticModel,
+    38	    PyprojectTomlConfigSettingsSource,
+    39	    SecretsSettingsSource,
+    40	    TomlConfigSettingsSource,
+    41	    YamlConfigSettingsSource,
+    42	    get_subcommand,
+    43	)
+    44	from .sources.base import _unwrap_optional_annotation
+    45	from .sources.utils import (
+    46	    InitState,
+    47	    _get_alias_names,
+    48	    _get_model_config,
+    49	    _resolve_setting,
+    50	    _validate_by_alias_enabled,
+    51	    _validate_by_name_enabled,
+    52	    _warn_if_field_info_incomplete,
+    53	)
+    54	from .utils import _debug_logging_enabled, deep_update, logger
+    55	
+    56	T = TypeVar('T')
+    57	
+    58	_settings_cache: WeakKeyDictionary[type[BaseSettings], BaseSettings] = WeakKeyDictionary()
+    59	_settings_cache_locks: WeakKeyDictionary[type[BaseSettings], threading.Lock] = WeakKeyDictionary()
+    60	_settings_cache_guard = threading.Lock()
+    61	
+    62	
+    63	class SettingsConfigDict(ConfigDict, total=False):
+    64	    case_sensitive: bool
+    65	    nested_model_default_partial_update: bool | None
+    66	    env_prefix: str
+    67	    env_prefix_target: EnvPrefixTarget
+    68	    env_file: DotenvType | None
+    69	    env_file_encoding: str | None
+    70	    dotenv_filtering: DotenvFiltering | None
+    71	    env_ignore_empty: bool
+    72	    env_nested_delimiter: str | None
+    73	    env_nested_max_split: int | None
+    74	    env_parse_none_str: str | None
+    75	    env_parse_enums: bool | None
+    76	    cli_prog_name: str | None
+    77	    cli_parse_args: bool | list[str] | tuple[str, ...] | None
+    78	    cli_parse_none_str: str | None
+    79	    cli_hide_none_type: bool
+    80	    cli_avoid_json: bool
+    81	    cli_enforce_required: bool
+    82	    cli_use_class_docs_for_groups: bool
+    83	    cli_show_env_vars: bool
+    84	    cli_exit_on_error: bool
+    85	    cli_prefix: str
+    86	    cli_flag_prefix_char: str
+    87	    cli_implicit_flags: bool | Literal['dual', 'toggle'] | None
+    88	    cli_ignore_unknown_args: bool | None
+    89	    cli_kebab_case: bool | Literal['all', 'no_enums'] | None
+    90	    cli_shortcuts: Mapping[str, str | list[str]] | None
+    91	    secrets_dir: PathType | None
+    92	    secrets_dir_missing: Literal['ok', 'warn', 'error'] | None
+    93	    secrets_dir_max_size: int | None
+    94	    secrets_case_sensitive: bool | None
+    95	    secrets_prefix: str | None
+    96	    secrets_nested_delimiter: str | None
+    97	    secrets_nested_subdir: bool | None
+    98	    json_file: ConfigFileSourceType | None
+    99	    json_file_encoding: str | None
+   100	    yaml_file: ConfigFileSourceType | None
+   101	    yaml_file_encoding: str | None
+   102	    yaml_config_section: str | None
+   103	    """
+   104	    Specifies the section in a YAML file from which to load the settings.
+   105	    Supports dot-notation for nested paths (e.g., 'config.app.settings').
+   106	    If provided, the settings will be loaded from the specified section.
+   107	    This is useful when the YAML file contains multiple configuration sections
+   108	    and you only want to load a specific subset into your settings model.
+   109	    """
+   110	
+   111	    env_file_depth: int
+   112	    """
+   113	    Number of levels **up** from the current working directory to attempt to find the env file.
+   114	
+   115	    This is only used when the env file is not found in the current working directory.
+   116	    """
+   117	
+   118	    pyproject_toml_depth: int
+   119	    """
+   120	    Number of levels **up** from the current working directory to attempt to find a pyproject.toml
+   121	    file.
+   122	
+   123	    This is only used when a pyproject.toml file is not found in the current working directory.
+   124	    """
+   125	
+   126	    pyproject_toml_table_header: tuple[str, ...]
+   127	    """
+   128	    Header of the TOML table within a pyproject.toml file to use when filling variables.
+   129	    This is supplied as a `tuple[str, ...]` instead of a `str` to accommodate for headers
+   130	    containing a `.`.
+   131	
+   132	    For example, `toml_table_header = ("tool", "my.tool", "foo")` can be used to fill variable
+   133	    values from a table with header `[tool."my.tool".foo]`.
+   134	
+   135	    To use the root table, exclude this config setting or provide an empty tuple.
+   136	    """
+   137	
+   138	    toml_file: ConfigFileSourceType | None
+   139	
+   140	    toml_table_header: tuple[str, ...]
+   141	    """
+   142	    Header of the TOML table in a TOML file to use when filling variables.
+   143	    Similar to `pyproject_toml_table_header`, but for generic TOML file handling.
+   144	
+   145	    Default is to use the root table, i.e. no table header.
+   146	    """
+   147	    enable_decoding: bool
+   148	
+   149	
+   150	# Extend `config_keys` by pydantic settings config keys to
+   151	# support setting config through class kwargs.
+   152	# Pydantic uses `config_keys` in `pydantic._internal._config.ConfigWrapper.for_model`
+   153	# to extract config keys from model kwargs, So, by adding pydantic settings keys to
+   154	# `config_keys`, they will be considered as valid config keys and will be collected
+   155	# by Pydantic.
+   156	config_keys |= set(SettingsConfigDict.__annotations__.keys())
+   157	
+   158	
+   159	class BaseSettings(BaseModel):
+   160	    """
+   161	    Base class for settings, allowing values to be overridden by environment variables.
+   162	
+   163	    This is useful in production for secrets you do not wish to save in code, it plays nicely with docker(-compose),
+   164	    Heroku and any 12 factor app design.
+   165	
+   166	    All the below attributes can be set via `model_config`.
+   167	
+   168	    Args:
+   169	        _case_sensitive: Whether environment and CLI variable names should be read with case-sensitivity.
+   170	            Defaults to `None`.
+   171	        _nested_model_default_partial_update: Whether to allow partial updates on nested model default object fields.
+   172	            Defaults to `False`.
+   173	        _env_prefix: Prefix for all environment variables. Defaults to `None`.
+   174	        _env_prefix_target: Targets to which `_env_prefix` is applied. Default: `variable`.
+   175	        _env_file: The env file(s) to load settings values from. Defaults to `Path('')`, which
+   176	            means that the value from `model_config['env_file']` should be used. You can also pass
+   177	            `None` to indicate that environment variables should not be loaded from an env file.
+   178	        _env_file_encoding: The env file encoding, e.g. `'latin-1'`. Defaults to `None`.
+   179	        _env_file_depth: The number of parent directories of the current working directory to
+   180	            search for the env file if it is not found there. Defaults to `0` (no search).
+   181	        _env_ignore_empty: Ignore environment variables where the value is an empty string. Default to `False`.
+   182	        _env_nested_delimiter: The nested env values delimiter. Defaults to `None`.
+   183	        _env_nested_max_split: The nested env values maximum nesting. Defaults to `None`, which means no limit.
+   184	        _env_parse_none_str: The env string value that should be parsed (e.g. "null", "void", "None", etc.)
+   185	            into `None` type(None). Defaults to `None` type(None), which means no parsing should occur.
+   186	        _env_parse_enums: Parse enum field names to values. Defaults to `None.`, which means no parsing should occur.
+   187	        _cli_prog_name: The CLI program name to display in help text. Defaults to `None` if _cli_parse_args is `None`.
+   188	            Otherwise, defaults to sys.argv[0].
+   189	        _cli_parse_args: The list of CLI arguments to parse. Defaults to None.
+   190	            If set to `True`, defaults to sys.argv[1:].
+   191	        _cli_settings_source: Override the default CLI settings source with a user defined instance. Defaults to None.
+   192	        _cli_parse_none_str: The CLI string value that should be parsed (e.g. "null", "void", "None", etc.) into
+   193	            `None` type(None). Defaults to _env_parse_none_str value if set. Otherwise, defaults to "null" if
+   194	            _cli_avoid_json is `False`, and "None" if _cli_avoid_json is `True`.
+   195	        _cli_hide_none_type: Hide `None` values in CLI help text. Defaults to `False`.
+   196	        _cli_avoid_json: Avoid complex JSON objects in CLI help text. Defaults to `False`.
+   197	        _cli_enforce_required: Enforce required fields at the CLI. Defaults to `False`.
+   198	        _cli_use_class_docs_for_groups: Use class docstrings in CLI group help text instead of field descriptions.
+   199	            Defaults to `False`.
+   200	        _cli_show_env_vars: Show resolved environment variable names in CLI help text. Defaults to `False`.
+   201	        _cli_exit_on_error: Determines whether or not the internal parser exits with error info when an error occurs.
+   202	            Defaults to `True`.
+   203	        _cli_prefix: The root parser command line arguments prefix. Defaults to "".
+   204	        _cli_flag_prefix_char: The flag prefix character to use for CLI optional arguments. Defaults to '-'.
+   205	        _cli_implicit_flags: Controls how `bool` fields are exposed as CLI flags.
+   206	
+   207	            - False (default): no implicit flags are generated; booleans must be set explicitly (e.g. --flag=true).
+   208	            - True / 'dual': optional boolean fields generate both positive and negative forms (--flag and --no-flag).
+   209	            - 'toggle': required boolean fields remain in 'dual' mode, while optional boolean fields generate a single
+   210	              flag aligned with the default value (if default=False, expose --flag; if default=True, expose --no-flag).
+   211	        _cli_ignore_unknown_args: Whether to ignore unknown CLI args and parse only known ones. Defaults to `False`.
+   212	        _cli_kebab_case: CLI args use kebab case. Defaults to `False`.
+   213	        _cli_shortcuts: Mapping of target field name to alias names. Defaults to `None`.
+   214	        _secrets_dir: The secret files directory or a sequence of directories. Defaults to `None`.
+   215	        _build_sources: Pre-initialized sources and init kwargs to use for building instantiation values.
+   216	            Defaults to `None`.
+   217	    """
+   218	
+   219	    # Note: when adding new parameters, make sure to use `object` instead of `Any` to avoid issues with the Mypy plugin
+   220	    # when used with `--disallow-any-explicit`. If `Any` needs to be used as a generic parameter for variance (e.g. in `_build_sources`),
+   221	    # make sure to update the Pydantic Mypy plugin accordingly.
+   222	    def __init__(
+   223	        __pydantic_self__,
+   224	        _case_sensitive: bool | None = None,
+   225	        _nested_model_default_partial_update: bool | None = None,
+   226	        _env_prefix: str | None = None,
+   227	        _env_prefix_target: EnvPrefixTarget | None = None,
+   228	        _env_file: DotenvType | None = ENV_FILE_SENTINEL,
+   229	        _env_file_encoding: str | None = None,
+   230	        _env_file_depth: int | None = None,
+   231	        _env_ignore_empty: bool | None = None,
+   232	        _env_nested_delimiter: str | None = None,
+   233	        _env_nested_max_split: int | None = None,
+   234	        _env_parse_none_str: str | None = None,
+   235	        _env_parse_enums: bool | None = None,
+   236	        _cli_prog_name: str | None = None,
+   237	        _cli_parse_args: bool | list[str] | tuple[str, ...] | None = None,
+   238	        _cli_settings_source: CliSettingsSource[Any] | None = None,
+   239	        _cli_parse_none_str: str | None = None,
+   240	        _cli_hide_none_type: bool | None = None,
+   241	        _cli_avoid_json: bool | None = None,
+   242	        _cli_enforce_required: bool | None = None,
+   243	        _cli_use_class_docs_for_groups: bool | None = None,
+   244	        _cli_show_env_vars: bool | None = None,
+   245	        _cli_exit_on_error: bool | None = None,
+   246	        _cli_prefix: str | None = None,
+   247	        _cli_flag_prefix_char: str | None = None,
+   248	        _cli_implicit_flags: bool | Literal['dual', 'toggle'] | None = None,
+   249	        _cli_ignore_unknown_args: bool | None = None,
+   250	        _cli_kebab_case: bool | Literal['all', 'no_enums'] | None = None,
+   251	        _cli_shortcuts: Mapping[str, str | list[str]] | None = None,
+   252	        _secrets_dir: PathType | None = None,
+   253	        _build_sources: tuple[tuple[PydanticBaseSettingsSource, ...], dict[str, Any]] | None = None,
+   254	        **values: Any,
+   255	    ) -> None:
+   256	        sources, init_kwargs = (
+   257	            _build_sources
+   258	            if _build_sources is not None
+   259	            else __pydantic_self__.__class__._settings_init_sources(
+   260	                _case_sensitive=_case_sensitive,
+   261	                _nested_model_default_partial_update=_nested_model_default_partial_update,
+   262	                _env_prefix=_env_prefix,
+   263	                _env_prefix_target=_env_prefix_target,
+   264	                _env_file=_env_file,
+   265	                _env_file_encoding=_env_file_encoding,
+   266	                _env_file_depth=_env_file_depth,
+   267	                _env_ignore_empty=_env_ignore_empty,
+   268	                _env_nested_delimiter=_env_nested_delimiter,
+   269	                _env_nested_max_split=_env_nested_max_split,
+   270	                _env_parse_none_str=_env_parse_none_str,
+   271	                _env_parse_enums=_env_parse_enums,
+   272	                _cli_prog_name=_cli_prog_name,
+   273	                _cli_parse_args=_cli_parse_args,
+   274	                _cli_settings_source=_cli_settings_source,
+   275	                _cli_parse_none_str=_cli_parse_none_str,
+   276	                _cli_hide_none_type=_cli_hide_none_type,
+   277	                _cli_avoid_json=_cli_avoid_json,
+   278	                _cli_enforce_required=_cli_enforce_required,
+   279	                _cli_use_class_docs_for_groups=_cli_use_class_docs_for_groups,
+   280	                _cli_show_env_vars=_cli_show_env_vars,
+   281	                _cli_exit_on_error=_cli_exit_on_error,
+   282	                _cli_prefix=_cli_prefix,
+   283	                _cli_flag_prefix_char=_cli_flag_prefix_char,
+   284	                _cli_implicit_flags=_cli_implicit_flags,
+   285	                _cli_ignore_unknown_args=_cli_ignore_unknown_args,
+   286	                _cli_kebab_case=_cli_kebab_case,
+   287	                _cli_shortcuts=_cli_shortcuts,
+   288	                _secrets_dir=_secrets_dir,
+   289	                _init_kwargs=values,
+   290	            )
+   291	        )
+   292	
+   293	        super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+   294	
+   295	    @classmethod
+   296	    def settings_cached(cls) -> Self:
+   297	        """Return the cached default settings instance for this settings class.
+   298	
+   299	        The instance is constructed on first use and reused afterwards. Subclasses are cached
+   300	        separately, so caching a class does not affect its parents or children.
+   301	        """
+   302	        with _settings_cache_guard:
+   303	            settings = _settings_cache.get(cls)
+   304	            if settings is not None:
+   305	                return cast(Self, settings)
+   306	            lock = _settings_cache_locks.get(cls)
+   307	            if lock is None:
+   308	                lock = _settings_cache_locks.setdefault(cls, threading.Lock())
+   309	
+   310	        # The settings are constructed without holding `_settings_cache_guard` so that sources
+   311	        # which wait on other threads, e.g. cloud secret managers, cannot deadlock the cache,
+   312	        # and so that unrelated settings classes can be loaded concurrently. The per-class lock
+   313	        # keeps a class from being built more than once.
+   314	        with lock:
+   315	            with _settings_cache_guard:
+   316	                settings = _settings_cache.get(cls)
+   317	            if settings is None:
+   318	                settings = cls()
+   319	                with _settings_cache_guard:
+   320	                    _settings_cache[cls] = settings
+   321	            return cast(Self, settings)
+   322	
+   323	    @classmethod
+   324	    def settings_clear_cache(cls) -> None:
+   325	        """Remove the cached default settings instance for this settings class, if any.
+   326	
+   327	        Only the cache entry for this exact class is removed. Subclasses keep their own cached
+   328	        instances and must be cleared individually.
+   329	
+   330	        A `settings_cached()` call already in flight may still return the instance it was
+   331	        building, so clearing does not retroactively invalidate references other threads hold.
+   332	        """
+   333	        with _settings_cache_guard:
+   334	            _settings_cache.pop(cls, Non<response clipped><NOTE>Due to the max output limit, only part of this file has been shown to you. You should retry this tool after you have searched inside the file with `grep -n` in order to find the line numbers of what you are looking for.</NOTE>
+
+17:36:27 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] **ErrorObservation**
+Missing required parameters for function 'execute_bash': {'command'}
+[92m17:36:27 - openhands:WARNING[0m: agent_controller.py:866 - Control flag limits hit
+[92m17:36:27 - openhands:ERROR[0m: loop.py:24 - RuntimeError: Agent reached maximum iteration. Current iteration: 12, max iteration: 12
+[92m17:36:27 - openhands:INFO[0m: agent_controller.py:645 - [Agent Controller baseline_pydanti-12fbc01efc7dd0e] Setting agent(CodeActAgent) state from AgentState.RUNNING to AgentState.ERROR
+[92m17:36:27 - openhands:INFO[0m: conversation_stats.py:65 - Saved conversation stats
+[92m17:36:27 - openhands:INFO[0m: agent_controller.py:645 - [Agent Controller baseline_pydanti-12fbc01efc7dd0e] Setting agent(CodeActAgent) state from AgentState.ERROR to AgentState.ERROR
+17:36:27 - OBSERVATION
+[Agent Controller baseline_pydanti-12fbc01efc7dd0e] AgentStateChangedObservation(content='', agent_state='error', reason='RuntimeError: Agent reached maximum iteration. Current iteration: 12, max iteration: 12', observation=<ObservationType.AGENT_STATE_CHANGED: 'agent_state_changed'>)
+[92m17:36:27 - openhands:INFO[0m: local_runtime.py:714 - server: [92m17:36:27 - openhands:INFO[0m: action_execution_server.py:739 - Shutting down MCP Proxy Manager...
+[92m17:36:27 - openhands:INFO[0m: local_runtime.py:709 - server log thread received exit signal.
+[92m17:36:27 - openhands:INFO[0m: local_runtime.py:727 - server log output thread finished.

@@ -1,0 +1,8 @@
+{
+  "instance_id": "pylint-dev__pylint-7080",
+  "track": "benchmark",
+  "model": "openai/swe-qwen-16k",
+  "exit_code": 0,
+  "wall_clock_sec": 85.03,
+  "patch_bytes": 0
+}

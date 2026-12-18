@@ -1,0 +1,28 @@
+You are an autonomous software engineering agent. Resolve the following issue in the repository located at /workspace/pydantic__pydantic-settings-1093.
+Explore the codebase, reproduce the issue, implement the fix, and verify with existing tests. Do not modify test files unless required.
+
+Issue Description:
+Fix explicit nested secrets directory precedence
+
+Refs #1091. Draft pending the explicit precedence decision described below.
+
+## Problem
+
+An explicit `secrets_dir` on `NestedSecretsSettingsSource` is ignored when the wrapped `SecretsSettingsSource` inherited a directory from model configuration. Passing the settings class directly with the same explicit directory works, so the two supported constructor forms disagree. An explicit empty directory list is masked as well.
+
+## Proposed precedence
+
+Use the explicit nested-source argument, then the wrapped source's resolved directory, then model configuration. This is a one-line reorder of the existing `first_not_none` inputs. The documentation states the resulting behavior, and integration tests exercise the actual `settings_customise_sources` hook with temporary directories.
+
+**Compatibility decision:** when both `Settings(_secrets_dir=C)` and `NestedSecretsSettingsSource(file_secret_settings, secrets_dir=B)` supply explicit directories, this proposal changes the winner from C to B. It gives the wrapper's explicit constructor argument consistent precedence. Runtime C is still inherited when the wrapper does not specify B. Please confirm that precedence before merging; preserving C in the two-explicit-input case would require tracking where the wrapped source's resolved directory came from.
+
+The test matrix covers Path and string inputs, ordered directory lists, an explicit empty list, both constructor forms, config-only inheritance, runtime-only inheritance, and the dual-explicit case.
+
+## Validation
+
+- Before: **6 failed, 6 passed** in the new matrix. Five failures demonstrate explicit constructor values masked by configuration; the sixth records the proposed change to dual-explicit precedence.
+- Python 3.12 / Pydantic 2.14.1: all non-documentation tests **1,187 passed, 5 skipped**.
+- Pydantic 2.7.0: all **12 new integration cases passed**.
+- Ruff check, Ruff format check, mypy, and `git diff --check` passed.
+
+All directory tests use temporary fixture data. AI assistance was used to investigate, implement, and test this change.

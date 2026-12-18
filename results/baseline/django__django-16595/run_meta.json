@@ -1,0 +1,8 @@
+{
+  "instance_id": "django__django-16595",
+  "track": "benchmark",
+  "model": "openai/swe-qwen-16k",
+  "exit_code": 0,
+  "wall_clock_sec": 676.8,
+  "patch_bytes": 0
+}

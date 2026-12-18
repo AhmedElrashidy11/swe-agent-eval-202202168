@@ -15,14 +15,12 @@ COMPOSE_FILE = ROOT_DIR / "harness" / "docker-compose.yml"
 
 def load_all_instances():
     instances = []
-    # 1. Benchmark Track (SWE-bench Lite)
     bench_file = MANIFESTS_DIR / "assigned_instances.json"
     if bench_file.exists():
         for item in json.loads(bench_file.read_text(encoding="utf-8")):
             item["track"] = "benchmark"
             instances.append(item)
 
-    # 2. Real-World Track
     live_file = MANIFESTS_DIR / "live_repo_manifest.json"
     if live_file.exists():
         live_data = json.loads(live_file.read_text(encoding="utf-8"))
@@ -54,11 +52,23 @@ def run_agent_on_instance(instance, split: str, model_name: str, base_url: str):
     prepare_repo(instance, ws_dir)
 
     prompt_file = out_dir / "prompt.txt"
-    prompt_text = (
-        f"You are an autonomous software engineering agent. Resolve the following issue in the repository located at /workspace/{inst_id}.\n"
-        f"Explore the codebase, reproduce the issue, implement the fix, and verify with existing tests. Do not modify test files unless required.\n\n"
-        f"Issue Description:\n{instance['problem_statement']}"
-    )
+    if split == "intervention":
+        prompt_text = (
+            f"You are an autonomous software engineering agent. Resolve the issue in /workspace/{inst_id}.\n"
+            f"STRICT WORKFLOW RULES (to avoid loops and errors):\n"
+            f"1. NEVER read a full large file with str_replace_editor. Use execute_bash with `grep -rn` to find the file and line number first.\n"
+            f"2. After finding line numbers, view only the relevant section using `sed -n 'START,ENDp' <file>` via execute_bash.\n"
+            f"3. Do NOT repeat the exact same command or file read twice.\n"
+            f"4. When editing with str_replace_editor, ALWAYS pass exact `old_str` and `new_str` parameters. If str_replace fails once, apply the edit using a short Python script via execute_bash.\n"
+            f"5. Do not modify test files unless required. Make the minimal fix, run the relevant test once, and finish immediately.\n\n"
+            f"Issue Description:\n{instance['problem_statement']}"
+        )
+    else:
+        prompt_text = (
+            f"You are an autonomous software engineering agent. Resolve the following issue in the repository located at /workspace/{inst_id}.\n"
+            f"Explore the codebase, reproduce the issue, implement the fix, and verify with existing tests. Do not modify test files unless required.\n\n"
+            f"Issue Description:\n{instance['problem_statement']}"
+        )
     prompt_file.write_text(prompt_text, encoding="utf-8")
 
     env = os.environ.copy()
@@ -73,10 +83,10 @@ def run_agent_on_instance(instance, split: str, model_name: str, base_url: str):
         "-e", f"WORKSPACE_BASE=/workspace/{inst_id}",
         "-e", f"TRAJECTORY_PATH=/results/{split}/{inst_id}/trajectory.json",
         "openhands-eval",
-        "-t", prompt_text,
+        "-f", f"/results/{split}/{inst_id}/prompt.txt",
         "-d", f"/workspace/{inst_id}",
-        "-i", "30",
-        "--no-auto-lint"
+        "-i", "12",
+        "-n", f"{split}_{inst_id}"
     ]
 
     start_time = time.time()
@@ -119,7 +129,6 @@ def evaluate_patch(instance, split: str):
     eval_ws = WORKSPACES_DIR / f"eval_{inst_id}"
     prepare_repo(instance, eval_ws)
 
-    # Apply agent patch
     apply_agent = subprocess.run(
         ["git", "-C", str(eval_ws), "apply", str(patch_file)],
         capture_output=True, text=True
@@ -130,13 +139,11 @@ def evaluate_patch(instance, split: str):
         print(f"[EVAL] {inst_id}: FAILED (patch apply error)")
         return res
 
-    # Apply hidden test patch (benchmark has inline test_patch; real-world fetches PR test diff)
     test_patch_path = out_dir / "hidden_test.patch"
     if instance.get("test_patch"):
         test_patch_path.write_text(instance["test_patch"], encoding="utf-8")
         subprocess.run(["git", "-C", str(eval_ws), "apply", str(test_patch_path)], check=False)
     elif instance.get("patch_url") and instance.get("test_files"):
-        # Fetch PR diff and apply only test files
         diff_txt = subprocess.check_output(["curl", "-sL", instance["patch_url"]], text=True)
         test_patch_path.write_text(diff_txt, encoding="utf-8")
         for tf in instance["test_files"]:
@@ -145,7 +152,6 @@ def evaluate_patch(instance, split: str):
                 check=False
             )
 
-    # Run test suite inside lightweight python container
     test_targets = " ".join(instance.get("test_files", [])) if instance.get("test_files") else ""
     test_cmd = f"pip install -q -e . && pytest {test_targets}" if instance["track"] == "real_world" else "pytest"
     docker_eval_cmd = [

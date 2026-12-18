@@ -1,0 +1,8 @@
+{
+  "instance_id": "pydantic__pydantic-settings-1093",
+  "track": "real_world",
+  "model": "openai/swe-qwen-16k",
+  "exit_code": 137,
+  "wall_clock_sec": 132.01,
+  "patch_bytes": 0
+}

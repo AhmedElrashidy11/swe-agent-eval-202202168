@@ -1,6 +1,8 @@
 services:
   openhands-eval:
-    image: ghcr.io/all-hands-ai/openhands:main
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: openhands-swe-harness
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -9,13 +11,15 @@ services:
       - LLM_API_KEY=ollama
       - LLM_BASE_URL=http://host.docker.internal:11434/v1
       - LLM_TEMPERATURE=0.0
-      - MAX_ITERATIONS=30
-      - SANDBOX_RUNTIME_CONTAINER_IMAGE=ghcr.io/all-hands-ai/runtime:main-nikolaik
+      - MAX_ITERATIONS=12
+      - RUNTIME=local
+      - SANDBOX_LOCAL_RUNTIME_URL=http://localhost
+      - ENABLE_BROWSER=false
+      - SECURITY_ANALYZER=none
       - WORKSPACE_BASE=/workspace
       - LOG_ALL_EVENTS=true
       - TRAJECTORY_PATH=/results
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
       - ../workspaces:/workspace
       - ../results:/results
       - ../manifests:/manifests:ro
